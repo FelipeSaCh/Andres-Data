@@ -4,6 +4,12 @@ import json
 from datetime import datetime
 from linkedin_api import Linkedin
 
+try:
+    from dotenv import load_dotenv
+    load_dotenv()  # carga .env en local; en CI se usan los secrets
+except ImportError:
+    pass
+
 # ✅ PON AQUÍ tu PUBLIC_ID real (la parte después de /in/ en tu URL)
 # Ejemplo: https://www.linkedin.com/in/cesar-reyes-123456789/  -> "cesar-reyes-123456789"
 PUBLIC_ID = "cesar-reyes-8a60622b2"
