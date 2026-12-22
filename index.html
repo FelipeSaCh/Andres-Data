@@ -26,7 +26,7 @@
         <span class="brand__tag">SOFTWARE · AUTOMATIZACIÓN · PYTHON</span>
       </a>
 
-      <span class="hint-pill">U: Actions · 1–9: Secciones · M: Memento · C: CV</span>
+      <span class="hint-pill">U: Actions · 1–8: Secciones · M: Memento · C: CV</span>
     </header>
 
     <div class="app-container">
@@ -66,23 +66,18 @@
                   </button>
                 </li>
                 <li>
-                  <button type="button" data-go="certs">
-                    <span>Certificaciones</span><span class="badge">6</span>
-                  </button>
-                </li>
-                <li>
                   <button type="button" data-go="contact">
-                    <span>Contacto</span><span class="badge">7</span>
+                    <span>Contacto</span><span class="badge">6</span>
                   </button>
                 </li>
                 <li>
                   <button type="button" data-go="instagram">
-                    <span>Instagram</span><span class="badge">8</span>
+                    <span>Instagram</span><span class="badge">7</span>
                   </button>
                 </li>
                 <li>
                   <button type="button" data-go="spotify">
-                    <span>Spotify</span><span class="badge">9</span>
+                    <span>Spotify</span><span class="badge">8</span>
                   </button>
                 </li>
               </ul>
@@ -92,7 +87,7 @@
 
             <h3 class="section-title" style="font-size: 1.05rem">Buscar</h3>
             <p class="muted" style="margin-bottom: 10px">
-              Búsqueda en skills y certificaciones.
+              Busca en skills y proyectos.
             </p>
             <div class="form-control">
               <input id="search" type="text" placeholder="python, power bi, QA, ..." autocomplete="off" />
@@ -271,28 +266,74 @@
               <!-- PROJECTS -->
               <section class="page" id="projects" data-page>
                 <h2 class="section-title">Proyectos</h2>
-                <p class="muted">Automatizaciones en producción: planta y contabilidad.</p>
+                <p class="muted">Automatizaciones en producción, con su resultado y su código cuando es público.</p>
 
                 <div class="divider"></div>
 
                 <div class="cards" id="projects-cards">
                   <article class="item">
-                    <h4>Control de repuestos de Mantenimiento</h4>
-                    <p class="muted">VBA · SAP Scripting · Gaseosas Lux, Postobón</p>
+                    <h4>Balance: cierre contable de nómina</h4>
+                    <p class="muted">Python · PySide6 · pandas · Nuitka · Inno Setup</p>
+                    <p>App de escritorio para una firma de asesoría contable. Liquida nómina, prestaciones y seguridad social, y automatiza las conciliaciones.</p>
                     <ul class="detail-list">
-                      <li>Automatización del inventario de repuestos y del seguimiento de solicitudes de pedido.</li>
-                      <li>Indicadores de cumplimiento del área calculados de forma automática.</li>
+                      <li>Cierre mensual por empresa: de 10 a 5 horas (-50 %).</li>
+                      <li>Conciliación bancaria: de 3 horas a 45 minutos (-75 %).</li>
+                      <li>130 pruebas, modo multiusuario en red con roles y bloqueo de ediciones simultáneas.</li>
                     </ul>
+                    <p class="muted">Código privado.</p>
                   </article>
 
                   <article class="item">
-                    <h4>Apps de escritorio para contabilidad</h4>
-                    <p class="muted">Python · PySide6 · pandas · Florida Nueva</p>
+                    <h4>Conciliador de Token</h4>
+                    <p class="muted">Python · Tkinter · pandas · openpyxl</p>
+                    <p>Cruza las facturas electrónicas de la DIAN con la contabilidad. Marca alertas de retención en la fuente, reteIVA, IVA y soporte de factura en el mismo libro de Excel.</p>
                     <ul class="detail-list">
-                      <li>Nómina y conciliaciones bancarias.</li>
-                      <li>Auditoría de facturas electrónicas de la DIAN.</li>
-                      <li>Carga de datos y procesamiento de Excel.</li>
+                      <li>Se apoya en motor_auditor, una librería propia que también funciona sin interfaz.</li>
+                      <li>Instalador de Windows y pruebas con unittest.</li>
                     </ul>
+                    <div class="cert-actions">
+                      <a class="mini-btn" href="https://github.com/FelipeSaCh/ConciliadorDeToken" target="_blank" rel="noreferrer noopener">Ver app</a>
+                      <a class="mini-btn" href="https://github.com/FelipeSaCh/motor_auditor" target="_blank" rel="noreferrer noopener">Ver librería</a>
+                    </div>
+                  </article>
+
+                  <article class="item">
+                    <h4>Extractos bancarios de PDF a Excel</h4>
+                    <p class="muted">Python · pdfplumber · OCR · pandas</p>
+                    <p>Convierte extractos PDF de Bancolombia y Banco de Bogotá (PyME) a .xlsx y .txt para cargarlos a contabilidad. Lee también PDF escaneados con OCR.</p>
+                    <ul class="detail-list">
+                      <li>Librería motor_extractos con pruebas en pytest.</li>
+                      <li>Interfaz por capas (ExtractosPDF) que la consume como paquete.</li>
+                    </ul>
+                    <div class="cert-actions">
+                      <a class="mini-btn" href="https://github.com/FelipeSaCh/ExtractosPDF" target="_blank" rel="noreferrer noopener">Ver app</a>
+                      <a class="mini-btn" href="https://github.com/FelipeSaCh/motor_extractos" target="_blank" rel="noreferrer noopener">Ver librería</a>
+                    </div>
+                  </article>
+
+                  <article class="item">
+                    <h4>Stock de materiales en SAP</h4>
+                    <p class="muted">VBA · VBScript · SAP Scripting · Gaseosas Lux, Postobón</p>
+                    <p>Automaticé la consulta de stock de 593 materiales de proveedores externos (transacción MMBE).</p>
+                    <ul class="detail-list">
+                      <li>Verificación: de 16 a 4 horas (-75 %).</li>
+                      <li>Normalización de códigos Tetra Pak: de 2 horas a 10 segundos.</li>
+                      <li>Consolidación del informe por planta: de 6-8 horas a 2 minutos.</li>
+                    </ul>
+                    <p class="muted">Código privado.</p>
+                  </article>
+
+                  <article class="item">
+                    <h4>Predicción de carga de trabajo</h4>
+                    <p class="muted">Python · scikit-learn · Google Colab</p>
+                    <p>Modelo Random Forest que anticipa la carga diaria de una firma contable.</p>
+                    <ul class="detail-list">
+                      <li>Variables: día de la semana, rezagos de 1 y 7 días, media móvil y distancia al próximo vencimiento tributario.</li>
+                      <li>Validación temporal con los últimos 7 días y métricas MAE, RMSE y wMAPE.</li>
+                    </ul>
+                    <div class="cert-actions">
+                      <a class="mini-btn" href="https://github.com/FelipeSaCh/ProphetActivity" target="_blank" rel="noreferrer noopener">Ver notebook</a>
+                    </div>
                   </article>
                 </div>
               </section>
@@ -310,42 +351,6 @@
                     <p class="muted">Institución Universitaria Pascual Bravo · Medellín, Antioquia</p>
                     <p class="muted" style="margin-top: 8px">Graduado.</p>
                   </article>
-                </div>
-              </section>
-
-              <!-- CERTS -->
-              <section class="page" id="certs" data-page>
-                <h2 class="section-title">Certificaciones</h2>
-                <p class="muted">Cursos, certificaciones y formación adicional.</p>
-
-                <div class="divider"></div>
-
-                <div class="grid-2">
-                  <div class="item">
-                    <h4>Certificaciones</h4>
-
-                    <div id="certifications" style="margin-top: 10px"></div>
-
-                    <p class="muted" id="certs-empty" style="display: none; margin-top: 10px">
-                      No hay certificaciones para mostrar.
-                    </p>
-                  </div>
-
-                  <div class="item">
-                    <h4>Formación continua</h4>
-                    <p class="muted">
-                      Sigo fortaleciendo análisis de datos y machine learning
-                      (Scikit-Learn), y me interesan el desarrollo front-end y las
-                      prácticas modernas de software.
-                    </p>
-
-                    <div class="divider"></div>
-
-                    <button class="mini-btn mini-btn--yellow" type="button" id="open-cv-from-certs" popovertarget="cv"
-                      popovertargetaction="show">
-                      Abrir CV / Imprimir
-                    </button>
-                  </div>
                 </div>
               </section>
 
@@ -508,7 +513,7 @@
             <button class="item" id="cv-card" type="button" popovertarget="cv" popovertargetaction="show"
               style="width: 100%; text-align: left; cursor: pointer" aria-label="Abrir CV">
               <h4>CV / Imprimir</h4>
-              <p class="muted">Genera tu hoja de vida con los datos actuales del sitio.</p>
+              <p class="muted">Descarga o imprime mi hoja de vida en PDF.</p>
               <div class="divider"></div>
               <p class="muted">
                 <span class="mono" style="color: var(--colors-tertiary--500)">Atajo</span>
@@ -706,11 +711,9 @@
         { name: "Git" },
         { name: "HTML/CSS" },
       ],
-      certifications: [],
     };
 
     let allSkills = [];
-    let allCerts = [];
     let loadedProfile = null;
 
     async function loadLinkedIn() {
@@ -748,108 +751,6 @@
       });
     }
 
-    // Si LinkedIn no te da URL exacta del certificado, puedes forzar aquí links por nombre.
-    // Ejemplo:
-    // CERT_LINK_OVERRIDES["Google Data Analytics"] = "https://www.linkedin.com/.../certificate/...."
-    const CERT_LINK_OVERRIDES = {};
-
-    function getCertLink(cert) {
-      const name = (cert?.name || "").trim();
-      if (name && CERT_LINK_OVERRIDES[name]) return CERT_LINK_OVERRIDES[name];
-
-      // Variantes comunes en exports:
-      const possible =
-        cert?.url ||
-        cert?.certUrl ||
-        cert?.certificateUrl ||
-        cert?.externalUrl ||
-        cert?.link ||
-        cert?.verificationUrl ||
-        cert?.licenseUrl ||
-        cert?.publicUrl;
-
-      if (possible) return possible;
-
-      // Fallback: tu perfil de LinkedIn (no es ideal, pero no inventa URLs).
-      return LINKS.linkedin;
-    }
-
-    function renderCerts(list, query = "") {
-      const wrap = $("#certifications");
-      const empty = $("#certs-empty");
-      if (!wrap) return;
-      wrap.innerHTML = "";
-
-      const q = query.trim().toLowerCase();
-      const filtered = !q
-        ? list
-        : list.filter((c) => {
-          const n = (c?.name || "").toLowerCase();
-          const a = (c?.authority || "").toLowerCase();
-          return n.includes(q) || a.includes(q);
-        });
-
-      if (!filtered.length) {
-        empty.style.display = "block";
-        return;
-      }
-      empty.style.display = "none";
-
-      filtered.slice(0, 120).forEach((cert) => {
-        const startDate = cert.timePeriod?.startDate
-          ? `${cert.timePeriod.startDate.month}/${cert.timePeriod.startDate.year}`
-          : "N/A";
-        const endDate = cert.timePeriod?.endDate
-          ? `${cert.timePeriod.endDate.month}/${cert.timePeriod.endDate.year}`
-          : "En curso";
-
-        const name = cert.name || "Certificación";
-        const authority = cert.authority || "N/A";
-        const link = getCertLink(cert);
-
-        const row = document.createElement("div");
-        row.className = "cert-row";
-
-        row.innerHTML = `
-            <div class="cert-meta">
-              <strong>${escapeHtml(name)}</strong><br/>
-              <span style="opacity:.92;">Autoridad: ${escapeHtml(authority)}</span><br/>
-              <span style="opacity:.92;">Inicio: ${escapeHtml(startDate)} · Fin: ${escapeHtml(endDate)}</span>
-            </div>
-            <div class="cert-actions">
-              <button class="mini-btn" type="button" data-cert-open="${encodeAttr(link)}">Ver en LinkedIn</button>
-              <button class="mini-btn mini-btn--yellow" type="button" data-cert-copy="${encodeAttr(link)}">Copiar link</button>
-            </div>
-          `;
-
-        wrap.appendChild(row);
-      });
-
-      // Delegación para botones
-      wrap.addEventListener(
-        "click",
-        async (e) => {
-          const openBtn = e.target.closest("button[data-cert-open]");
-          const copyBtn = e.target.closest("button[data-cert-copy]");
-          if (openBtn) {
-            const url = openBtn.getAttribute("data-cert-open");
-            if (url) window.open(url, "_blank", "noreferrer");
-          }
-          if (copyBtn) {
-            const url = copyBtn.getAttribute("data-cert-copy");
-            if (!url) return;
-            try {
-              await navigator.clipboard.writeText(url);
-              toast("LINK COPIADO");
-            } catch {
-              toast("NO SE PUDO COPIAR");
-            }
-          }
-        },
-        { once: true }
-      );
-    }
-
     function escapeHtml(str) {
       return String(str ?? "")
         .replaceAll("&", "&amp;")
@@ -873,7 +774,6 @@
       experience: "Rol actual y trayectoria en planta.",
       projects: "Construcción de soluciones útiles y medibles.",
       education: "Formación base + especialización.",
-      certs: "Certificaciones y cursos (con links).",
       contact: "Contacto rápido vía Actions (U).",
       instagram: "Previsualización del perfil + link.",
       spotify: "Previsualización + link.",
@@ -890,7 +790,6 @@
         experience: "Experiencia",
         projects: "Proyectos",
         education: "Educación",
-        certs: "Certificaciones",
         contact: "Contacto",
         instagram: "Instagram",
         spotify: "Spotify",
@@ -1106,11 +1005,18 @@
       })} · (Usando ${LIFE_EXPECTANCY_YEARS_CO_MALE} años)`;
     }
 
+    function filterProjects(query) {
+      const q = query.trim().toLowerCase();
+      $$("#projects-cards .item").forEach((card) => {
+        card.hidden = !!q && !card.textContent.toLowerCase().includes(q);
+      });
+    }
+
     // Search filter
     $("#search").addEventListener("input", (e) => {
       const q = e.target.value || "";
       renderSkills(allSkills, q);
-      renderCerts(allCerts, q);
+      filterProjects(q);
     });
 
     // Instagram + Spotify helpers
@@ -1222,10 +1128,9 @@
         "3": "experience",
         "4": "projects",
         "5": "education",
-        "6": "certs",
-        "7": "contact",
-        "8": "instagram",
-        "9": "spotify",
+        "6": "contact",
+        "7": "instagram",
+        "8": "spotify",
       };
 
       if (map[e.key]) navigate(map[e.key]);
@@ -1283,12 +1188,6 @@
       }
     });
 
-    $("#open-cv-from-certs").addEventListener("click", () => {
-      const pop = $("#cv");
-      pop.showPopover();
-      hydrateCvPreview();
-    });
-
     // Init
     (async function init() {
       const data = await loadLinkedIn();
@@ -1312,10 +1211,8 @@
       $("#contact-linkedin").href = LINKS.linkedin;
 
       allSkills = (data.skills || []).map((s) => ({ name: s.name || "" })).filter((s) => s.name);
-      allCerts = (data.certifications || []).filter(Boolean);
 
       renderSkills(allSkills);
-      renderCerts(allCerts);
 
       // Social UI
       $("#ig-link-text").textContent = LINKS.instagram;
