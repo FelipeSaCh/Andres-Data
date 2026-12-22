@@ -26,7 +26,7 @@
         <span class="brand__tag">SOFTWARE · AUTOMATIZACIÓN · PYTHON</span>
       </a>
 
-      <span class="hint-pill">U: Actions · 1–8: Secciones · T: Trayectoria · C: CV</span>
+      <span class="hint-pill">U: Actions · 1–7: Secciones · T: Trayectoria · C: CV</span>
     </header>
 
     <div class="app-container">
@@ -73,11 +73,6 @@
                 <li>
                   <button type="button" data-go="instagram">
                     <span>Instagram</span><span class="badge">7</span>
-                  </button>
-                </li>
-                <li>
-                  <button type="button" data-go="spotify">
-                    <span>Spotify</span><span class="badge">8</span>
                   </button>
                 </li>
               </ul>
@@ -464,62 +459,6 @@
                   </div>
                 </div>
               </section>
-
-              <!-- SPOTIFY -->
-              <section class="page" id="spotify" data-page>
-                <h2 class="section-title">Spotify</h2>
-                <p class="muted">Previsualización + acceso rápido.</p>
-
-                <div class="divider"></div>
-
-                <div class="embed-grid">
-                  <div class="embed-wrap">
-                    <h3 class="embed-title">Perfil (embed)</h3>
-                    <p class="embed-note">
-                      Si Spotify no permite embed de perfil en tu región/navegador, el botón “Abrir en Spotify”
-                      siempre funciona.
-                    </p>
-
-                    <div class="ratio">
-                      <iframe class="embed-frame" id="sp-embed" title="Spotify embed" loading="lazy"
-                        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
-                    </div>
-
-                    <div class="divider"></div>
-
-                    <div class="cert-actions">
-                      <button class="mini-btn" type="button" id="open-spotify">
-                        Abrir en Spotify
-                      </button>
-                      <button class="mini-btn" type="button" id="copy-spotify">
-                        Copiar link
-                      </button>
-                    </div>
-                  </div>
-
-                  <div class="embed-wrap">
-                    <h3 class="embed-title">Atajo</h3>
-                    <p class="embed-note">
-                      Puedes usar <code>U</code> (Actions) para abrir Spotify desde cualquier sección.
-                    </p>
-
-                    <div class="item">
-                      <h4>Link</h4>
-                      <p class="muted" id="sp-link-text">—</p>
-                    </div>
-
-                    <div class="divider"></div>
-
-                    <div class="item">
-                      <h4>Recomendación (si quieres un embed 100% seguro)</h4>
-                      <p class="muted" style="margin-top: 8px">
-                        Spotify embebe perfecto playlists/álbumes/canciones. Si me pasas una playlist tuya,
-                        la pongo aquí con 0 fallos.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </section>
             </div>
           </div>
         </div>
@@ -613,7 +552,6 @@
           <button class="action-btn" data-action="linkedin" type="button">Open LinkedIn</button>
           <button class="action-btn" data-action="github" type="button">Open GitHub</button>
           <button class="action-btn" data-action="instagram" type="button">Open Instagram</button>
-          <button class="action-btn" data-action="spotify" type="button">Open Spotify</button>
           <button class="action-btn" data-action="cv" type="button">Open CV / Print</button>
           <button class="action-btn" data-action="copy" type="button">Copy email</button>
           <button class="action-btn action-btn--danger" data-action="close" type="button">Close (Esc)</button>
@@ -710,7 +648,6 @@
       linkedin: "https://www.linkedin.com/in/andressanchez1013",
       github: "https://github.com/FelipeSaCh",
       instagram: "https://www.instagram.com/felipe.s_ch/",
-      spotify: "https://open.spotify.com/user/p5kmg0s6hnd88msnozcfzllwu",
     };
 
     const EMAIL = "andresfsc234@gmail.com";
@@ -799,7 +736,6 @@
       education: "Formación base + especialización.",
       contact: "Contacto rápido vía Actions (U).",
       instagram: "Previsualización del perfil + link.",
-      spotify: "Previsualización + link.",
     };
 
     function setRailActive(id) {
@@ -815,7 +751,6 @@
         education: "Educación",
         contact: "Contacto",
         instagram: "Instagram",
-        spotify: "Spotify",
       };
       $("#current-section").textContent = names[id] || "—";
       $("#snapshot").textContent = sectionMeta[id] || "Vista rápida.";
@@ -861,7 +796,6 @@
       if (act === "linkedin") window.open(LINKS.linkedin, "_blank", "noreferrer");
       if (act === "github") window.open(LINKS.github, "_blank", "noreferrer");
       if (act === "instagram") window.open(LINKS.instagram, "_blank", "noreferrer");
-      if (act === "spotify") window.open(LINKS.spotify, "_blank", "noreferrer");
       if (act === "cv") {
         const pop = $("#cv");
         pop.showPopover();
@@ -1000,7 +934,7 @@
       }
     });
 
-    // Instagram + Spotify helpers
+    // Instagram helpers
     function normalizeInstagramEmbedUrl(url) {
       // Instagram permite /embed para perfil
       // Si el /embed falla por políticas del navegador, igual dejamos fallback al link.
@@ -1057,29 +991,6 @@
       }, 350);
     }
 
-    function setSpotifyEmbed() {
-      const iframe = $("#sp-embed");
-      if (!iframe) return;
-
-      // Intento 1: embed de user (puede fallar según Spotify)
-      const userId = "p5kmg0s6hnd88msnozcfzllwu";
-      const attempt1 = `https://open.spotify.com/embed/user/${userId}`;
-
-      // Intento 2: embed de perfil via open url (a veces resuelve)
-      const attempt2 = `https://open.spotify.com/embed?uri=spotify:user:${userId}`;
-
-      // Ponemos intento 1; si no carga en 2s, cambiamos al intento 2.
-      iframe.src = attempt1;
-      window.setTimeout(() => {
-        try {
-          // Si por alguna razón quedó en blanco, cambiamos (no podemos inspeccionar cross-origin; esto es best-effort)
-          if (!iframe.src) iframe.src = attempt2;
-        } catch {
-          iframe.src = attempt2;
-        }
-      }, 2000);
-    }
-
     // CV: el PDF de assets/ es la única fuente
     const CV_URL = "assets/cv-andres-sanchez.pdf";
 
@@ -1111,7 +1022,6 @@
         "5": "education",
         "6": "contact",
         "7": "instagram",
-        "8": "spotify",
       };
 
       if (map[e.key]) navigate(map[e.key]);
@@ -1147,22 +1057,12 @@
       }
     });
 
-    // Instagram/Spotify buttons
+    // Instagram buttons
     $("#open-instagram").addEventListener("click", () => window.open(LINKS.instagram, "_blank", "noreferrer"));
-    $("#open-spotify").addEventListener("click", () => window.open(LINKS.spotify, "_blank", "noreferrer"));
 
     $("#copy-instagram").addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(LINKS.instagram);
-        toast("LINK COPIADO");
-      } catch {
-        toast("NO SE PUDO COPIAR");
-      }
-    });
-
-    $("#copy-spotify").addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(LINKS.spotify);
         toast("LINK COPIADO");
       } catch {
         toast("NO SE PUDO COPIAR");
@@ -1196,10 +1096,8 @@
 
       // Social UI
       $("#ig-link-text").textContent = LINKS.instagram;
-      $("#sp-link-text").textContent = LINKS.spotify;
 
       ensureInstagramEmbed();
-      setSpotifyEmbed();
 
       const start = (location.hash || "#about").replace("#", "");
       navigate(start, { pushHash: false });

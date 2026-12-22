@@ -9,8 +9,8 @@ Idioma de la interfaz y del contenido: **español**. Código y nombres de clases
 | Pieza | Dónde | Notas |
 |---|---|---|
 | Página única | `index.html` (~1750 líneas) | Esqueleto `app-skeleton` → `app-header`, `aside` con `nav-rail`, `main#stage` |
-| Secciones | `<section class="page" data-page>` | `about`, `stack`, `experience`, `projects`, `education`, `certs`, `contact`, `instagram`, `spotify`. Solo una tiene `is-active` |
-| Navegación | `button[data-go="id"]` + teclas 1–8 | `U` acciones, `T` trayectoria, `C` CV (popovers nativos con `popover="auto"`) |
+| Secciones | `<section class="page" data-page>` | `about`, `stack`, `experience`, `projects`, `education`, `contact`, `instagram`. Solo una tiene `is-active`. Spotify está oculta por ahora (su embed no carga); se recupera desde el historial de git |
+| Navegación | `button[data-go="id"]` + teclas 1–7 | `U` acciones, `T` trayectoria, `C` CV (popovers nativos con `popover="auto"`) |
 | Datos | `linkedin-data.json` | Lo regenera `scripts/linkedin_fetch.py` vía `.github/workflows/update-data.yml`. **No editar a mano** |
 | JS | `<script>` inline al final de `index.html` | Helpers `$`, `$$`, `toast()`; `fetch("linkedin-data.json", {cache:"no-store"})` |
 | CSS | `styles/styles.css` (~1340 líneas) | Tema oscuro con tokens `--colors-*`. El `<style>` de `index.html` (≈ líneas 1292–1447) **no es de la página**: está dentro de la plantilla JS del CV imprimible (hoja clara de dos columnas) y debe quedarse ahí |
@@ -50,14 +50,14 @@ Sin bundler ni framework: ES modules nativos (`<script type="module">`). Una dep
 ## 4. Reglas de UX
 
 1. **Una pregunta por sección.** Cada sección responde algo concreto: quién eres (about), con qué trabajas (stack), dónde has trabajado (experience), qué has hecho (projects), cómo contactarte (contact). Si una sección no responde nada, se elimina.
-2. **Orden por valor para quien contrata:** about → projects → experience → stack → education/certs → contact. Instagram y Spotify son personalidad: van al final del rail y nunca antes de los proyectos.
+2. **Orden por valor para quien contrata:** about → projects → experience → stack → education → contact. Instagram es personalidad: van al final del rail y nunca antes de los proyectos.
 3. **Navegación predecible.** El rail izquierdo es la única navegación principal. Cada botón muestra su atajo numérico. Cambiar de sección actualiza el hash de la URL (`#projects`) para poder compartir enlaces y usar «atrás».
 4. **Contacto en dos clics como máximo** desde cualquier sección (botón fijo en el header o atajo).
 5. **Teclado completo.** Todo lo que hace el ratón lo hace el teclado. Los atajos no se activan al escribir en `input`/`textarea`. La pista `hint-pill` se oculta en móvil, donde no hay teclado.
 6. **Búsqueda (`#search`)** filtra skills y proyectos al escribir, resalta coincidencias y muestra un estado vacío con acción («Sin resultados para "x". Borrar búsqueda»).
 7. **Estados siempre definidos:** cargando (esqueleto, no texto «Cargando…»), vacío, error de red (qué falló y cómo reintentar) y éxito. Los toasts usan el mismo verbo que el botón que los dispara («Copiado» tras «Copiar»).
 8. **Proyectos con evidencia:** título, qué problema resuelve, stack, resultado medible si existe y un enlace verificable (repo o demo). Sin descripciones genéricas.
-9. **Contenido de terceros (Instagram, Spotify)** carga bajo demanda al abrir su sección, nunca en la carga inicial.
+9. **Contenido de terceros (Instagram)** carga bajo demanda al abrir su sección, nunca en la carga inicial.
 10. **Texto:** frases cortas, voz activa, minúsculas tras la primera letra, sin relleno. Botones = verbo + objeto («Descargar CV», no «Enviar»).
 
 ## 5. Reglas de UI
