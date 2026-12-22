@@ -14,9 +14,11 @@ La interfaz y el contenido están en español.
 ## Estructura
 
 ```
-index.html            marcado, contenido y script inline
-styles/styles.css     estilos del tema oscuro
-js/background.py      prototipo de Pygame, no forma parte de la web
+index.html            marcado y contenido
+styles/styles.css     tokens (:root) y estilos del tema oscuro
+js/app.js             navegación, búsqueda, atajos y carga de datos (módulo ES)
+assets/               CV en PDF
+prototipos/           prototipo de Pygame, no forma parte de la web
 scripts/              script de Python que descarga los datos (CI)
 linkedin-data.json    datos del perfil; los regenera el workflow
 .github/workflows/    update-data.yml
@@ -24,7 +26,7 @@ linkedin-data.json    datos del perfil; los regenera el workflow
 
 ## Ver el sitio en local
 
-No hay paso de build. Sirve la carpeta con cualquier servidor estático, porque `fetch` no funciona con `file://`:
+No hay paso de build. Sirve la carpeta con cualquier servidor estático, porque `fetch` y los módulos ES no funcionan con `file://`:
 
 ```bash
 python -m http.server 8000
@@ -46,12 +48,11 @@ python scripts/linkedin_fetch.py
 
 En CI lo ejecuta `.github/workflows/update-data.yml` con secrets del repositorio. No subas credenciales.
 
-> **Aviso:** cada push a `master` ejecuta el workflow y sobrescribe `linkedin-data.json` con el perfil de `PUBLIC_ID`. Hoy `PUBLIC_ID` aún apunta al perfil de origen, no al de Andrés. Trabaja en ramas (`feat/…`, `fix/…`, `chore/…`) y no hagas push directo a `master` hasta cambiarlo.
+> **Aviso:** cada push a `master` ejecuta el workflow `update-data.yml` (runner `self-hosted`) y regenera `linkedin-data.json` con el perfil de `PUBLIC_ID` (`andressanchez1013`). Si el runner está apagado, la ejecución queda en cola.
 
 ## Pendientes
 
-- Poner el `PUBLIC_ID` real en `scripts/linkedin_fetch.py`.
-- Definir el email de contacto (`EMAIL` en `index.html`).
-- Extraer el JS a `js/app.js` y declarar todos los tokens `--colors-*` en un único `:root`.
+- Open Graph, `canonical` y favicon.
+- Decidir el dominio definitivo.
 
 Las reglas de código, UX y UI y el flujo de PR están en [`CLAUDE.md`](CLAUDE.md).

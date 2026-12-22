@@ -12,18 +12,19 @@ Idioma de la interfaz y del contenido: **español**. Código y nombres de clases
 | Secciones | `<section class="page" data-page>` | `about`, `stack`, `experience`, `projects`, `education`, `contact`, `instagram`. Solo una tiene `is-active`. Spotify está oculta por ahora (su embed no carga); se recupera desde el historial de git |
 | Navegación | `button[data-go="id"]` + teclas 1–7 | `U` acciones, `T` trayectoria, `C` CV (popovers nativos con `popover="auto"`) |
 | Datos | `linkedin-data.json` | Lo regenera `scripts/linkedin_fetch.py` vía `.github/workflows/update-data.yml`. **No editar a mano** |
-| JS | `<script>` inline al final de `index.html` | Helpers `$`, `$$`, `toast()`; `fetch("linkedin-data.json", {cache:"no-store"})` |
-| CSS | `styles/styles.css` (~1340 líneas) | Tema oscuro con tokens `--colors-*`. El `<style>` de `index.html` (≈ líneas 1292–1447) **no es de la página**: está dentro de la plantilla JS del CV imprimible (hoja clara de dos columnas) y debe quedarse ahí |
+| JS | `js/app.js` (módulo ES, `<script type="module">`) | Helpers `$`, `$$`, `toast()`; `fetch("linkedin-data.json", {cache:"no-store"})`. Abrir el sitio con un servidor local, no con `file://` |
+| CSS | `styles/styles.css` | Tema oscuro. Tokens en un único `:root` |
 | Fuentes | Google Fonts: Rajdhani (UI) + VT323 (acentos retro) | |
-| Tema | `<html data-theme="dark">` | Tokens `--colors-*` referenciados en el HTML pero sin definición central |
+| Tema | `<html data-theme="dark">` | Tokens `--colors-*` definidos en `:root` |
 
 ### Deuda conocida (resolver antes de añadir funciones)
 1. ~~CSS sin dueño~~ Resuelto: el CSS vive en `styles/styles.css` con `<link>` relativo. No volver a meter estilos de la página en `index.html`.
-2. **CV imprimible.** Su CSS inline es independiente del tema oscuro; no mezclar clases (`.page` existe en ambos: en la web es la sección, en el CV es la hoja). Si se refactoriza, prefijar las del CV (`cv-page`, `cv-left`).
-3. **Identidad.** El nombre definitivo es **Andrés Sánchez**. «César Reyes» viene del repo clonado como origen y no debe aparecer. `PUBLIC_ID` ya apunta al perfil de Andrés. Falta comprobar el email de contacto (`EMAIL` en `index.html`) y que `linkedin-data.json` ya no sea el perfil de César.
-4. **Tokens sin definir.** Declarar todas las `--colors-*` usadas (p. ej. `--colors-tertiary--500`) en un único `:root`.
-5. **Estilos inline** (`style="…"`, ~40) → pasar a clases.
-6. `js/background.py` es un prototipo de Pygame, no forma parte de la web. Moverlo fuera o documentarlo.
+2. ~~CV imprimible~~ Resuelto: el CV es el PDF `assets/cv-andres-sanchez.pdf`; se quitó la plantilla JS.
+3. ~~Identidad~~ Resuelto: `PUBLIC_ID`, email, enlaces y datos son de Andrés.
+4. ~~Tokens sin definir~~ Resuelto: están en `:root`.
+5. ~~Estilos inline~~ Resuelto: no queda ningún `style="…"`. No volver a añadirlos.
+6. ~~`background.py`~~ Resuelto: vive en `prototipos/`.
+7. **Pendiente:** valores `rgba(...)` y `px` sueltos en `styles/styles.css`, y títulos `h4` bajo `h2` (salto de nivel). Se corrigen cuando se toque cada componente.
 
 ## 2. Estructura objetivo
 
@@ -110,7 +111,7 @@ Estética de **consola de datos / HUD retro** sobre fondo oscuro: ya está en la
 
 ## 8. Orden de trabajo recomendado
 1. Sanear la base: mover CSS a `styles/styles.css`, arreglar el `<link>`, unificar identidad y tokens (sección 1).
-2. Extraer el JS a `js/app.js` sin cambiar comportamiento.
+2. ~~Extraer el JS a `js/app.js`~~ Hecho.
 3. Hash en la URL, estados vacío/carga/error, búsqueda con resaltado.
 4. Rediseñar `about` (hero) y `projects` con evidencia real.
 5. Responsive móvil, accesibilidad y reduced-motion.

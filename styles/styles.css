@@ -664,7 +664,7 @@
     }
 
     .detail-list {
-      margin: 10px 0 0;
+      margin: 10px 0 12px;
       padding-left: 18px;
       color: var(--colors-primary--200);
       overflow-wrap: anywhere;
