@@ -7,7 +7,7 @@ La interfaz y el contenido están en español.
 ## Qué incluye
 
 - Página única con nueve secciones: about, stack, experience, projects, education, certs, contact, instagram y spotify.
-- Navegación con el rail lateral o con las teclas 1–8. `U`, `G` y `C` abren los popovers de acciones, actividad de GitHub y CV.
+- Navegación con el rail lateral o con las teclas 1–8. `U`, `T` y `C` abren los popovers de acciones, trayectoria y CV.
 - Datos de LinkedIn en `linkedin-data.json`, generados con Python y leídos desde el navegador.
 - CV imprimible generado desde la propia página.
 

@@ -1051,15 +1051,15 @@
       transform: translateX(-50%) translateY(-2px);
     }
 
-    /* Actividad en GitHub */
-    .gh-header {
+    /* Trayectoria en semanas */
+    .tl-header {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
       gap: 10px;
     }
 
-    .gh-title {
+    .tl-title {
       margin: 0;
       font-family: var(--fonts-secondary);
       letter-spacing: 0.1em;
@@ -1067,12 +1067,12 @@
       color: var(--colors-tertiary--500);
     }
 
-    .gh-sub {
+    .tl-sub {
       margin: 0;
       color: var(--colors-primary--200);
     }
 
-    .gh-stats {
+    .tl-stats {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
@@ -1080,7 +1080,7 @@
       min-width: 0;
     }
 
-    .gh-stat {
+    .tl-stat {
       background: rgba(25, 26, 30, 0.55);
       border: 1px solid rgba(156, 50, 48, 0.9);
       clip-path: var(--ui-notch-path);
@@ -1088,19 +1088,19 @@
       overflow: hidden;
     }
 
-    .gh-stat b {
+    .tl-stat b {
       color: var(--colors-secondary--500);
       font-family: var(--fonts-secondary);
       letter-spacing: 0.06em;
     }
 
-    .gh-stat span {
+    .tl-stat span {
       display: block;
       margin-top: 6px;
       color: var(--colors-primary--200);
     }
 
-    .gh-canvas-wrap {
+    .tl-canvas-wrap {
       margin-top: 12px;
       border: 1px solid rgba(43, 228, 234, 0.35);
       background: rgba(0, 0, 0, 0.18);
@@ -1109,7 +1109,7 @@
       overflow: hidden;
     }
 
-    .gh-legend {
+    .tl-legend {
       margin-top: 10px;
       display: flex;
       gap: 10px;
@@ -1128,53 +1128,32 @@
       border: 1px solid rgba(255, 255, 255, 0.12);
     }
 
-    .dot--lv0 {
-      background: rgba(255, 255, 255, 0.12);
-    }
-
-    .dot--lv1 {
+    .dot--uni {
       background: rgba(43, 228, 234, 0.35);
     }
 
-    .dot--lv2 {
-      background: rgba(43, 228, 234, 0.65);
+    .dot--intern {
+      background: var(--colors-tertiary--500);
     }
 
-    .dot--lv3 {
+    .dot--job {
       background: var(--accent);
     }
 
-    .gh-feed {
-      list-style: none;
-      margin: 12px 0 0;
-      padding: 0;
+    .tl-detail {
+      margin: 14px 0 0;
+      min-height: 2.8em;
+      color: var(--colors-primary--200);
     }
 
-    .gh-feed__row {
+    .tl-phases {
       display: grid;
-      grid-template-columns: 9rem minmax(0, 1fr) auto;
-      align-items: baseline;
-      gap: 12px;
-      padding: 8px 0;
-      border-bottom: 1px solid rgba(43, 228, 234, 0.2);
+      gap: 10px;
+      margin-top: 12px;
     }
 
-    .gh-feed__repo {
-      color: inherit;
-      text-decoration: none;
-      overflow-wrap: anywhere;
-    }
-
-    a.gh-feed__repo:hover,
-    a.gh-feed__repo:focus-visible {
-      color: var(--accent);
-    }
-
-    @media (max-width: 600px) {
-      .gh-feed__row {
-        grid-template-columns: 1fr;
-        gap: 2px;
-      }
+    .tl-phases .item {
+      padding: 10px;
     }
 
     .mono {
@@ -1400,8 +1379,8 @@
       background: white;
     }
 
-    /* el canvas de actividad no debe forzar el ancho */
-    .gh-canvas {
+    /* el canvas de trayectoria no debe forzar el ancho */
+    .tl-canvas {
       display: block;
       width: 100%;
       height: auto;

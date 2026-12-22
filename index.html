@@ -26,7 +26,7 @@
         <span class="brand__tag">SOFTWARE · AUTOMATIZACIÓN · PYTHON</span>
       </a>
 
-      <span class="hint-pill">U: Actions · 1–8: Secciones · G: Actividad · C: CV</span>
+      <span class="hint-pill">U: Actions · 1–8: Secciones · T: Trayectoria · C: CV</span>
     </header>
 
     <div class="app-container">
@@ -112,13 +112,13 @@
 
             <div style="height: 10px"></div>
 
-            <button class="cyber-btn" type="button" aria-label="Actividad en GitHub" popovertarget="activity"
-              popovertargetaction="show" id="activity-btn-left" style="color: var(--colors-tertiary--500)">
+            <button class="cyber-btn" type="button" aria-label="Trayectoria en semanas" popovertarget="timeline"
+              popovertargetaction="show" id="timeline-btn-left" style="color: var(--colors-tertiary--500)">
               <span class="backdrop" style="box-shadow: 0 0 18px rgba(254, 211, 63, 0.22)">
                 <span class="corner"></span>
               </span>
-              <kbd style="background: var(--colors-tertiary--500)">G</kbd>
-              <span>Actividad</span>
+              <kbd style="background: var(--colors-tertiary--500)">T</kbd>
+              <span>Trayectoria</span>
 
               <span class="glitch" aria-hidden="true" style="color: var(--colors-tertiary--500)">
                 <span class="backdrop" style="box-shadow: 0 0 18px rgba(254, 211, 63, 0.22)">
@@ -555,33 +555,34 @@
 
             <div class="divider"></div>
 
-            <!-- GITHUB ACTIVITY WIDGET -->
-            <button class="item" id="gh-card" type="button" popovertarget="activity" popovertargetaction="show"
-              style="width: 100%; text-align: left; cursor: pointer" aria-label="Abrir actividad en GitHub">
-              <div class="gh-header">
-                <h3 class="gh-title">Actividad en GitHub</h3>
-                <span class="badge">13 sem.</span>
+            <!-- TRAYECTORIA WIDGET -->
+            <button class="item" id="tl-card" type="button" popovertarget="timeline" popovertargetaction="show"
+              style="width: 100%; text-align: left; cursor: pointer" aria-label="Abrir trayectoria en semanas">
+              <div class="tl-header">
+                <h3 class="tl-title">Trayectoria</h3>
+                <span class="badge">2021 – hoy</span>
               </div>
-              <p class="gh-sub" id="gh-sub">Repos públicos, últimas 13 semanas</p>
+              <p class="tl-sub">Cada barra es una semana; cada fila, un año.</p>
 
-              <div class="gh-stats">
-                <div class="gh-stat">
-                  <b>Eventos</b>
-                  <span id="gh-events">—</span>
+              <div class="tl-stats">
+                <div class="tl-stat">
+                  <b>Semanas</b>
+                  <span id="tl-weeks">—</span>
                 </div>
-                <div class="gh-stat">
-                  <b>Días activos</b>
-                  <span id="gh-days">—</span>
+                <div class="tl-stat">
+                  <b>En empresa</b>
+                  <span id="tl-work">—</span>
                 </div>
               </div>
 
-              <div class="gh-canvas-wrap">
-                <canvas class="gh-canvas" id="gh-canvas" width="280" height="120" role="img"
-                  aria-label="Actividad por día en las últimas 13 semanas"></canvas>
-                <div class="gh-legend">
-                  <span>menos</span>
-                  <i class="dot dot--lv0"></i><i class="dot dot--lv1"></i><i class="dot dot--lv2"></i><i class="dot dot--lv3"></i>
-                  <span>más</span>
+              <div class="tl-canvas-wrap">
+                <canvas class="tl-canvas" id="tl-canvas" width="280" height="90" role="img"
+                  aria-label="Trayectoria por semanas desde 2021: estudios, prácticas y trabajo"></canvas>
+                <p class="tl-detail" id="tl-detail" aria-live="polite">Pasa el cursor por una barra.</p>
+                <div class="tl-legend">
+                  <span><i class="dot dot--uni"></i>estudios</span>
+                  <span><i class="dot dot--intern"></i>prácticas</span>
+                  <span><i class="dot dot--job"></i>trabajo</span>
                 </div>
               </div>
             </button>
@@ -621,22 +622,36 @@
     </section>
   </div>
 
-  <!-- Popover: actividad en GitHub -->
-  <div class="modal" popover="auto" id="activity">
+  <!-- Popover: trayectoria -->
+  <div class="modal" popover="auto" id="timeline">
     <section class="modal__body">
       <div class="body__content">
-        <h2><span>Actividad en GitHub</span></h2>
-        <p class="muted">Últimos eventos de mis repos públicos. El código de empresa es privado y no aparece aquí.</p>
+        <h2><span>Trayectoria</span></h2>
+        <p class="muted">Tres etapas desde que empecé la carrera. Se solapan: estudié mientras hacía las prácticas y trabajo.</p>
 
         <div class="divider"></div>
 
-        <ol class="gh-feed" id="gh-feed"></ol>
-        <p class="muted" id="gh-state" role="status"></p>
+        <div class="tl-phases">
+          <article class="item">
+            <h4>Ingeniería de Software</h4>
+            <p class="muted">Institución Universitaria Pascual Bravo · ene 2021 – sep 2026</p>
+            <p>Trabajo de grado: automatización de inventarios en SAP con VBA.</p>
+          </article>
+          <article class="item">
+            <h4>Prácticas en Gaseosas Lux, Postobón</h4>
+            <p class="muted">ago 2025 – feb 2026</p>
+            <p>Consulta de stock de 593 materiales: de 16 a 4 horas.</p>
+          </article>
+          <article class="item">
+            <h4>Desarrollador en Florida Nueva</h4>
+            <p class="muted">feb 2026 – hoy</p>
+            <p>Balance: el cierre mensual por empresa pasó de 10 a 5 horas.</p>
+          </article>
+        </div>
 
         <div class="modal__actions">
-          <a class="action-btn" href="https://github.com/FelipeSaCh" target="_blank" rel="noreferrer noopener">Ver perfil</a>
-          <button class="action-btn" id="gh-retry" type="button" hidden>Reintentar</button>
-          <button class="action-btn action-btn--danger" data-action="close-activity" type="button">Cerrar (Esc)</button>
+          <button class="action-btn" id="tl-go-experience" type="button">Ver experiencia</button>
+          <button class="action-btn action-btn--danger" data-action="close-timeline" type="button">Cerrar (Esc)</button>
         </div>
       </div>
     </section>
@@ -865,162 +880,102 @@
       if (act === "close") popActions.hidePopover();
     });
 
-    // ===== Actividad en GitHub =====
-    const GH_USER = "FelipeSaCh";
-    const GH_WEEKS = 13;
-    const GH_CACHE_KEY = "gh-events-v1";
-    const GH_CACHE_MS = 60 * 60 * 1000; // la API sin token da 60 consultas/hora por IP
-    const popActivity = $("#activity");
-    let ghDayCounts = new Map();
+    // ===== Trayectoria en semanas =====
+    // Fechas del CV (mes de inicio y fin). Una fila por año y 52 columnas por fila.
+    const TL_START_YEAR = 2021;
+    const TL_PHASES = [
+      { id: "uni", label: "Estudios de Ingeniería de Software", from: new Date(2021, 0, 1), to: new Date(2026, 8, 30) },
+      { id: "intern", label: "Prácticas en Postobón", from: new Date(2025, 7, 1), to: new Date(2026, 1, 1) },
+      { id: "job", label: "Trabajo en Florida Nueva", from: new Date(2026, 1, 1), to: null },
+    ];
+    const popTimeline = $("#timeline");
+    const tlDate = new Intl.DateTimeFormat("es-CO", { day: "numeric", month: "short", year: "numeric" });
+    let tlGeometry = null;
 
-    popActivity.addEventListener("click", (e) => {
-      const btn = e.target.closest("button[data-action]");
-      if (btn?.dataset.action === "close-activity") popActivity.hidePopover();
+    popTimeline.addEventListener("click", (e) => {
+      if (e.target.closest("[data-action='close-timeline']")) popTimeline.hidePopover();
     });
-    $("#gh-retry").addEventListener("click", () => loadGhActivity());
+    $("#tl-go-experience").addEventListener("click", () => {
+      popTimeline.hidePopover();
+      navigate("experience");
+    });
 
-    function dayKey(d) {
-      return `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+    function tlPhaseAt(day) {
+      const inRange = (p) => day >= p.from && (!p.to || day < p.to);
+      // La etapa más reciente tapa a las anteriores en la misma semana.
+      return [...TL_PHASES].reverse().find(inRange) || null;
     }
 
-    async function fetchGhEvents() {
-      try {
-        const c = JSON.parse(sessionStorage.getItem(GH_CACHE_KEY));
-        if (c && Date.now() - c.t < GH_CACHE_MS) return c.events;
-      } catch {}
-      const res = await fetch(`https://api.github.com/users/${GH_USER}/events/public?per_page=100`, {
-        headers: { Accept: "application/vnd.github+json" },
-      });
-      if (res.status === 403 || res.status === 429) throw new Error("limit");
-      if (!res.ok) throw new Error("http");
-      const events = (await res.json()).map((e) => ({ type: e.type, repo: e.repo?.name || "", at: e.created_at }));
-      try {
-        sessionStorage.setItem(GH_CACHE_KEY, JSON.stringify({ t: Date.now(), events }));
-      } catch {}
-      return events;
+    function tlWeekStart(year, col) {
+      return new Date(year, 0, 1 + col * 7);
     }
 
-    // Columnas = semanas (domingo a sábado); la última es la semana actual.
-    function ghWindowStart(now = new Date()) {
-      const d = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-      d.setDate(d.getDate() - d.getDay() - (GH_WEEKS - 1) * 7);
-      return d;
-    }
-
-    function drawGhGrid() {
-      const c = $("#gh-canvas");
+    function drawTimeline() {
+      const c = $("#tl-canvas");
       if (!c) return;
-      const dpr = Math.max(1, window.devicePixelRatio || 1);
+      const today = new Date();
+      const rows = today.getFullYear() - TL_START_YEAR + 1;
+      const cols = 52;
+      const gapX = 1;
+      const gapY = 3;
       const cssW = c.clientWidth || c.width;
-      const gap = 3;
-      const cell = Math.max(4, Math.floor((cssW - gap * (GH_WEEKS - 1)) / GH_WEEKS));
-      const cssH = 7 * cell + 6 * gap;
+      const cellW = Math.max(2, Math.floor((cssW - gapX * (cols - 1)) / cols));
+      const cellH = 10;
+      const cssH = rows * cellH + (rows - 1) * gapY;
+      const dpr = Math.max(1, window.devicePixelRatio || 1);
       c.style.height = `${cssH}px`;
       c.width = Math.floor(cssW * dpr);
       c.height = Math.floor(cssH * dpr);
       const ctx = c.getContext("2d");
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const accent = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#2be4ea";
-      const levels = ["rgba(255,255,255,0.12)", accent + "59", accent + "a6", accent];
-      const today = new Date();
-      const day = ghWindowStart(today);
+      const css = getComputedStyle(document.documentElement);
+      const accent = css.getPropertyValue("--accent").trim() || "#2be4ea";
+      const warm = css.getPropertyValue("--colors-tertiary--500").trim() || "#fed33f";
+      const fills = { uni: [accent, 0.35], intern: [warm, 1], job: [accent, 1] };
 
-      for (let col = 0; col < GH_WEEKS; col++) {
-        for (let row = 0; row < 7; row++) {
-          if (day <= today) {
-            const n = ghDayCounts.get(dayKey(day)) || 0;
-            ctx.fillStyle = levels[n === 0 ? 0 : n === 1 ? 1 : n < 4 ? 2 : 3];
-            ctx.fillRect(col * (cell + gap), row * (cell + gap), cell, cell);
-          }
-          day.setDate(day.getDate() + 1);
+      let weeks = 0;
+      let work = 0;
+      for (let r = 0; r < rows; r++) {
+        for (let col = 0; col < cols; col++) {
+          const start = tlWeekStart(TL_START_YEAR + r, col);
+          if (start > today || start < TL_PHASES[0].from) continue;
+          const phase = tlPhaseAt(start);
+          weeks++;
+          if (phase && phase.id !== "uni") work++;
+          const [color, alpha] = phase ? fills[phase.id] : ["#ffffff", 0.12];
+          ctx.globalAlpha = alpha;
+          ctx.fillStyle = color;
+          ctx.fillRect(col * (cellW + gapX), r * (cellH + gapY), cellW, cellH);
         }
       }
+      ctx.globalAlpha = 1;
+      tlGeometry = { cellW, cellH, gapX, gapY, rows, cols };
+      $("#tl-weeks").textContent = String(weeks);
+      $("#tl-work").textContent = String(work);
     }
 
-    const GH_LABELS = {
-      PushEvent: "Push",
-      PullRequestEvent: "Pull request",
-      CreateEvent: "Creó rama o repo",
-      ReleaseEvent: "Publicó versión",
-      IssuesEvent: "Issue",
-      ForkEvent: "Fork",
-      WatchEvent: "Star",
-    };
-
-    function timeAgo(iso) {
-      const mins = Math.max(0, Math.round((Date.now() - new Date(iso)) / 60000));
-      const rtf = new Intl.RelativeTimeFormat("es", { numeric: "auto" });
-      if (mins < 60) return rtf.format(-mins, "minute");
-      if (mins < 1440) return rtf.format(-Math.round(mins / 60), "hour");
-      return rtf.format(-Math.round(mins / 1440), "day");
-    }
-
-    function renderGhFeed(events) {
-      const list = $("#gh-feed");
-      list.replaceChildren();
-      // Mismo tipo, repo y día: una sola fila con contador.
-      const groups = new Map();
-      events.forEach((e) => {
-        const k = `${e.type}|${e.repo}|${dayKey(new Date(e.at))}`;
-        const g = groups.get(k);
-        if (g) g.n++;
-        else groups.set(k, { ...e, n: 1 });
-      });
-      [...groups.values()].slice(0, 10).forEach((e) => {
-        const li = document.createElement("li");
-        li.className = "gh-feed__row";
-        const kind = document.createElement("span");
-        kind.className = "mono";
-        kind.textContent = (GH_LABELS[e.type] || "Actividad") + (e.n > 1 ? ` ×${e.n}` : "");
-        const repo = /^[\w.-]+\/[\w.-]+$/.test(e.repo) ? document.createElement("a") : document.createElement("span");
-        repo.className = "gh-feed__repo";
-        repo.textContent = e.repo;
-        if (repo.tagName === "A") {
-          repo.href = `https://github.com/${e.repo}`;
-          repo.target = "_blank";
-          repo.rel = "noreferrer noopener";
-        }
-        const when = document.createElement("time");
-        when.className = "muted";
-        when.dateTime = e.at;
-        when.textContent = timeAgo(e.at);
-        li.append(kind, repo, when);
-        list.append(li);
-      });
-    }
-
-    async function loadGhActivity() {
-      const state = $("#gh-state");
-      const retry = $("#gh-retry");
-      retry.hidden = true;
-      state.textContent = "Consultando GitHub…";
-      try {
-        const events = await fetchGhEvents();
-        const start = ghWindowStart();
-        ghDayCounts = new Map();
-        let total = 0;
-        events.forEach((e) => {
-          const at = new Date(e.at);
-          if (at < start) return;
-          total++;
-          ghDayCounts.set(dayKey(at), (ghDayCounts.get(dayKey(at)) || 0) + 1);
-        });
-        $("#gh-events").textContent = String(total);
-        $("#gh-days").textContent = String(ghDayCounts.size);
-        $("#gh-canvas").setAttribute("aria-label", `${total} eventos en ${ghDayCounts.size} días de las últimas ${GH_WEEKS} semanas`);
-        drawGhGrid();
-        renderGhFeed(events);
-        state.textContent = events.length ? "" : "Sin actividad pública reciente.";
-      } catch (err) {
-        $("#gh-sub").textContent = "No se pudo cargar la actividad.";
-        state.textContent =
-          err.message === "limit"
-            ? "GitHub limitó las consultas desde tu red. Prueba de nuevo en unos minutos."
-            : "No se pudo consultar GitHub. Revisa tu conexión.";
-        retry.hidden = false;
+    function describeTimelineCell(ev) {
+      if (!tlGeometry) return;
+      const c = $("#tl-canvas");
+      const box = c.getBoundingClientRect();
+      const { cellW, cellH, gapX, gapY, rows, cols } = tlGeometry;
+      const col = Math.floor((ev.clientX - box.left) / (cellW + gapX));
+      const row = Math.floor((ev.clientY - box.top) / (cellH + gapY));
+      const detail = $("#tl-detail");
+      if (col < 0 || col >= cols || row < 0 || row >= rows) return;
+      const start = tlWeekStart(TL_START_YEAR + row, col);
+      if (start > new Date() || start < TL_PHASES[0].from) {
+        detail.textContent = "Sin datos para esa semana.";
+        return;
       }
+      const phase = tlPhaseAt(start);
+      detail.textContent = `${tlDate.format(start)} · ${phase ? phase.label : "Sin etapa"}`;
     }
+
+    const tlCanvas = $("#tl-canvas");
+    tlCanvas.addEventListener("pointermove", describeTimelineCell);
+    tlCanvas.addEventListener("pointerdown", describeTimelineCell);
 
     function filterProjects(query) {
       const q = query.trim().toLowerCase();
@@ -1166,8 +1121,8 @@
         pop.matches(":popover-open") ? pop.hidePopover() : pop.showPopover();
       }
 
-      if (e.key === "g" || e.key === "G") {
-        const pop = $("#activity");
+      if (e.key === "t" || e.key === "T") {
+        const pop = $("#timeline");
         pop.matches(":popover-open") ? pop.hidePopover() : pop.showPopover();
       }
 
@@ -1187,7 +1142,7 @@
 
       if (e.key === "Escape") {
         if (popActions.matches(":popover-open")) popActions.hidePopover();
-        if (popActivity.matches(":popover-open")) popActivity.hidePopover();
+        if (popTimeline.matches(":popover-open")) popTimeline.hidePopover();
         if (popCv.matches(":popover-open")) popCv.hidePopover();
       }
     });
@@ -1249,12 +1204,11 @@
       const start = (location.hash || "#about").replace("#", "");
       navigate(start, { pushHash: false });
 
-      drawGhGrid();
-      loadGhActivity();
+      drawTimeline();
 
       // Recalcular grid en resize y refrescar embeds
       window.addEventListener("resize", () => {
-        drawGhGrid();
+        drawTimeline();
         ensureInstagramEmbed();
       });
 
