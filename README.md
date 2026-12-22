@@ -48,7 +48,7 @@ python scripts/linkedin_fetch.py
 
 En CI lo ejecuta `.github/workflows/update-data.yml` con secrets del repositorio. No subas credenciales.
 
-> **Aviso:** cada push a `master` ejecuta el workflow `update-data.yml` (runner `self-hosted`) y regenera `linkedin-data.json` con el perfil de `PUBLIC_ID` (`andressanchez1013`). Si el runner está apagado, la ejecución queda en cola.
+> **Aviso:** el workflow `update-data.yml` es solo manual (Actions → Run workflow) y corre en un runner `self-hosted`. Regenera `linkedin-data.json` con el perfil de `PUBLIC_ID` (`andressanchez1013`).
 
 ## Pendientes
 

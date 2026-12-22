@@ -11,7 +11,7 @@ Idioma de la interfaz y del contenido: **español**. Código y nombres de clases
 | Página única | `index.html` (~1750 líneas) | Esqueleto `app-skeleton` → `app-header`, `aside` con `nav-rail`, `main#stage` |
 | Secciones | `<section class="page" data-page>` | `about`, `stack`, `experience`, `projects`, `education`, `contact`, `instagram`. Solo una tiene `is-active`. Spotify está oculta por ahora (su embed no carga); se recupera desde el historial de git |
 | Navegación | `button[data-go="id"]` + teclas 1–7 | `U` acciones, `T` trayectoria, `C` CV (popovers nativos con `popover="auto"`) |
-| Datos | `linkedin-data.json` | Lo regenera `scripts/linkedin_fetch.py` vía `.github/workflows/update-data.yml`. **No editar a mano** |
+| Datos | `linkedin-data.json` | Lo regenera `scripts/linkedin_fetch.py` vía `.github/workflows/update-data.yml` (manual). **No editar a mano** |
 | JS | `js/app.js` (módulo ES, `<script type="module">`) | Helpers `$`, `$$`, `toast()`; `fetch("linkedin-data.json", {cache:"no-store"})`. Abrir el sitio con un servidor local, no con `file://` |
 | CSS | `styles/styles.css` | Tema oscuro. Tokens en un único `:root` |
 | Fuentes | Google Fonts: Rajdhani (UI) + VT323 (acentos retro) | |
@@ -106,7 +106,7 @@ Estética de **consola de datos / HUD retro** sobre fondo oscuro: ya está en la
 - **Se trabaja directamente en `master`.** No crear ramas ni pull requests por defecto: alargan el paso a producción. Ramas y PR solo cuando Andrés lo pida de forma explícita.
 - Hacer `git pull` solo cuando haga falta (antes de empezar si hay riesgo de que el remoto haya cambiado, o ante un rechazo de push). No como paso rutinario.
 - **Se hace commit** al terminar una unidad coherente y verificada (se vio renderizada). Si no se pudo ver renderizada, decirlo en el mensaje de cierre.
-- Cada push a `master` ejecuta `update-data.yml` (runner `self-hosted`), que regenera `linkedin-data.json` con el perfil de `PUBLIC_ID` (hoy `andressanchez1013`). No cambiar `PUBLIC_ID` sin avisar, y revisar el JSON si el workflow falla.
+- `update-data.yml` es solo manual (`workflow_dispatch`, runner `self-hosted`): regenera `linkedin-data.json` con el perfil de `PUBLIC_ID` (`andressanchez1013`). Un push a `master` ya no lo ejecuta.
 - Si se abre un PR por petición expresa: un PR = un propósito, con descripción de qué cambia, cómo se comprobó y riesgos. Claude no hace merge sin que Andrés lo pida.
 
 ## 8. Orden de trabajo recomendado

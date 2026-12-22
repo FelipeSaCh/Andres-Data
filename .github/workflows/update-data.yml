@@ -1,8 +1,7 @@
 name: Update data (LinkedIn)
 
+# Solo manual: el runner es self-hosted y un push no debe encolar ejecuciones.
 on:
-  push:
-    branches: [ "main", "master" ]
   workflow_dispatch: {}
 
 permissions:
