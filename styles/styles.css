@@ -1068,6 +1068,7 @@
     }
 
     .tl-sub {
+      font-family: var(--fonts-primary);
       margin: 0;
       color: var(--colors-primary--200);
     }
@@ -1095,6 +1096,7 @@
     }
 
     .tl-stat span {
+      font-family: var(--fonts-primary);
       display: block;
       margin-top: 6px;
       color: var(--colors-primary--200);
@@ -1142,7 +1144,12 @@
 
     .tl-detail {
       margin: 14px 0 0;
-      min-height: 2.8em;
+      padding-top: 10px;
+      border-top: 1px solid rgba(43, 228, 234, 0.2);
+      min-height: 3.2em;
+      font-family: var(--fonts-primary);
+      font-size: 0.95rem;
+      line-height: 1.4;
       color: var(--colors-primary--200);
     }
 

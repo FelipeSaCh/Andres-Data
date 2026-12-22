@@ -578,7 +578,7 @@
               <div class="tl-canvas-wrap">
                 <canvas class="tl-canvas" id="tl-canvas" width="280" height="90" role="img"
                   aria-label="Trayectoria por semanas desde 2021: estudios, prácticas y trabajo"></canvas>
-                <p class="tl-detail" id="tl-detail" aria-live="polite">Pasa el cursor por una barra.</p>
+                <div class="tl-detail" id="tl-detail" aria-live="polite">Pasa el cursor por una barra.</div>
                 <div class="tl-legend">
                   <span><i class="dot dot--uni"></i>estudios</span>
                   <span><i class="dot dot--intern"></i>prácticas</span>
@@ -919,7 +919,7 @@
       const gapX = 1;
       const gapY = 3;
       const cssW = c.clientWidth || c.width;
-      const cellW = Math.max(2, Math.floor((cssW - gapX * (cols - 1)) / cols));
+      const cellW = Math.max(2, (cssW - gapX * (cols - 1)) / cols);
       const cellH = 10;
       const cssH = rows * cellH + (rows - 1) * gapY;
       const dpr = Math.max(1, window.devicePixelRatio || 1);
@@ -946,7 +946,7 @@
           const [color, alpha] = phase ? fills[phase.id] : ["#ffffff", 0.12];
           ctx.globalAlpha = alpha;
           ctx.fillStyle = color;
-          ctx.fillRect(col * (cellW + gapX), r * (cellH + gapY), cellW, cellH);
+          ctx.fillRect(Math.round(col * (cellW + gapX)), r * (cellH + gapY), Math.max(1, Math.round(cellW)), cellH);
         }
       }
       ctx.globalAlpha = 1;
