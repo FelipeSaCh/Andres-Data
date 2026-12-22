@@ -1051,15 +1051,15 @@
       transform: translateX(-50%) translateY(-2px);
     }
 
-    /* Memento Mori widget */
-    .mm-header {
+    /* Actividad en GitHub */
+    .gh-header {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
       gap: 10px;
     }
 
-    .mm-title {
+    .gh-title {
       margin: 0;
       font-family: var(--fonts-secondary);
       letter-spacing: 0.1em;
@@ -1067,12 +1067,12 @@
       color: var(--colors-tertiary--500);
     }
 
-    .mm-sub {
+    .gh-sub {
       margin: 0;
       color: var(--colors-primary--200);
     }
 
-    .mm-stats {
+    .gh-stats {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
@@ -1080,7 +1080,7 @@
       min-width: 0;
     }
 
-    .mm-stat {
+    .gh-stat {
       background: rgba(25, 26, 30, 0.55);
       border: 1px solid rgba(156, 50, 48, 0.9);
       clip-path: var(--ui-notch-path);
@@ -1088,19 +1088,19 @@
       overflow: hidden;
     }
 
-    .mm-stat b {
+    .gh-stat b {
       color: var(--colors-secondary--500);
       font-family: var(--fonts-secondary);
       letter-spacing: 0.06em;
     }
 
-    .mm-stat span {
+    .gh-stat span {
       display: block;
       margin-top: 6px;
       color: var(--colors-primary--200);
     }
 
-    .mm-canvas-wrap {
+    .gh-canvas-wrap {
       margin-top: 12px;
       border: 1px solid rgba(43, 228, 234, 0.35);
       background: rgba(0, 0, 0, 0.18);
@@ -1109,7 +1109,7 @@
       overflow: hidden;
     }
 
-    .mm-legend {
+    .gh-legend {
       margin-top: 10px;
       display: flex;
       gap: 10px;
@@ -1128,28 +1128,53 @@
       border: 1px solid rgba(255, 255, 255, 0.12);
     }
 
-    .dot--lived {
-      background: var(--accent);
-    }
-
-    .dot--left {
+    .dot--lv0 {
       background: rgba(255, 255, 255, 0.12);
     }
 
-    .dot--now {
-      background: var(--colors-tertiary--500);
+    .dot--lv1 {
+      background: rgba(43, 228, 234, 0.35);
     }
 
-    .mm-kv {
+    .dot--lv2 {
+      background: rgba(43, 228, 234, 0.65);
+    }
+
+    .dot--lv3 {
+      background: var(--accent);
+    }
+
+    .gh-feed {
+      list-style: none;
+      margin: 12px 0 0;
+      padding: 0;
+    }
+
+    .gh-feed__row {
       display: grid;
-      gap: 10px;
-      grid-template-columns: 1fr;
-      margin-top: 12px;
-      min-width: 0;
+      grid-template-columns: 9rem minmax(0, 1fr) auto;
+      align-items: baseline;
+      gap: 12px;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(43, 228, 234, 0.2);
     }
 
-    .mm-kv .item {
-      padding: 10px;
+    .gh-feed__repo {
+      color: inherit;
+      text-decoration: none;
+      overflow-wrap: anywhere;
+    }
+
+    a.gh-feed__repo:hover,
+    a.gh-feed__repo:focus-visible {
+      color: var(--accent);
+    }
+
+    @media (max-width: 600px) {
+      .gh-feed__row {
+        grid-template-columns: 1fr;
+        gap: 2px;
+      }
     }
 
     .mono {
@@ -1375,8 +1400,8 @@
       background: white;
     }
 
-    /* ===== FIX #13: canvas de Memento no debe “forzar” ancho ===== */
-    #mm-canvas {
+    /* el canvas de actividad no debe forzar el ancho */
+    .gh-canvas {
       display: block;
       width: 100%;
       height: auto;

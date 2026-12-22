@@ -26,7 +26,7 @@
         <span class="brand__tag">SOFTWARE · AUTOMATIZACIÓN · PYTHON</span>
       </a>
 
-      <span class="hint-pill">U: Actions · 1–8: Secciones · M: Memento · C: CV</span>
+      <span class="hint-pill">U: Actions · 1–8: Secciones · G: Actividad · C: CV</span>
     </header>
 
     <div class="app-container">
@@ -112,13 +112,13 @@
 
             <div style="height: 10px"></div>
 
-            <button class="cyber-btn" type="button" aria-label="Memento Mori" popovertarget="memento"
-              popovertargetaction="show" id="memento-btn-left" style="color: var(--colors-tertiary--500)">
+            <button class="cyber-btn" type="button" aria-label="Actividad en GitHub" popovertarget="activity"
+              popovertargetaction="show" id="activity-btn-left" style="color: var(--colors-tertiary--500)">
               <span class="backdrop" style="box-shadow: 0 0 18px rgba(254, 211, 63, 0.22)">
                 <span class="corner"></span>
               </span>
-              <kbd style="background: var(--colors-tertiary--500)">M</kbd>
-              <span>Memento Mori</span>
+              <kbd style="background: var(--colors-tertiary--500)">G</kbd>
+              <span>Actividad</span>
 
               <span class="glitch" aria-hidden="true" style="color: var(--colors-tertiary--500)">
                 <span class="backdrop" style="box-shadow: 0 0 18px rgba(254, 211, 63, 0.22)">
@@ -555,32 +555,33 @@
 
             <div class="divider"></div>
 
-            <!-- MEMENTO MORI WIDGET -->
-            <button class="item" id="mm-card" type="button" popovertarget="memento" popovertargetaction="show"
-              style="width: 100%; text-align: left; cursor: pointer" aria-label="Abrir Memento Mori">
-              <div class="mm-header">
-                <h3 class="mm-title">Memento Mori</h3>
-                <span class="badge">Semanas</span>
+            <!-- GITHUB ACTIVITY WIDGET -->
+            <button class="item" id="gh-card" type="button" popovertarget="activity" popovertargetaction="show"
+              style="width: 100%; text-align: left; cursor: pointer" aria-label="Abrir actividad en GitHub">
+              <div class="gh-header">
+                <h3 class="gh-title">Actividad en GitHub</h3>
+                <span class="badge">13 sem.</span>
               </div>
-              <p class="mm-sub" id="mm-sub">Cargando…</p>
+              <p class="gh-sub" id="gh-sub">Repos públicos, últimas 13 semanas</p>
 
-              <div class="mm-stats">
-                <div class="mm-stat">
-                  <b>Vividas</b>
-                  <span id="mm-lived">—</span>
+              <div class="gh-stats">
+                <div class="gh-stat">
+                  <b>Eventos</b>
+                  <span id="gh-events">—</span>
                 </div>
-                <div class="mm-stat">
-                  <b>Restantes</b>
-                  <span id="mm-left">—</span>
+                <div class="gh-stat">
+                  <b>Días activos</b>
+                  <span id="gh-days">—</span>
                 </div>
               </div>
 
-              <div class="mm-canvas-wrap">
-                <canvas id="mm-canvas" width="280" height="220" aria-label="Calendario de vida por semanas"></canvas>
-                <div class="mm-legend">
-                  <span><i class="dot dot--lived"></i>vividas</span>
-                  <span><i class="dot dot--left"></i>restantes</span>
-                  <span><i class="dot dot--now"></i>semana actual</span>
+              <div class="gh-canvas-wrap">
+                <canvas class="gh-canvas" id="gh-canvas" width="280" height="120" role="img"
+                  aria-label="Actividad por día en las últimas 13 semanas"></canvas>
+                <div class="gh-legend">
+                  <span>menos</span>
+                  <i class="dot dot--lv0"></i><i class="dot dot--lv1"></i><i class="dot dot--lv2"></i><i class="dot dot--lv3"></i>
+                  <span>más</span>
                 </div>
               </div>
             </button>
@@ -620,41 +621,22 @@
     </section>
   </div>
 
-  <!-- Popover: Memento Mori -->
-  <div class="modal" popover="auto" id="memento">
+  <!-- Popover: actividad en GitHub -->
+  <div class="modal" popover="auto" id="activity">
     <section class="modal__body">
       <div class="body__content">
-        <h2><span>Memento Mori</span></h2>
-        <p id="mm-modal-sub">Tiempo restante en semana / día / vida (estimado).</p>
+        <h2><span>Actividad en GitHub</span></h2>
+        <p class="muted">Últimos eventos de mis repos públicos. El código de empresa es privado y no aparece aquí.</p>
 
         <div class="divider"></div>
 
-        <div class="mm-kv">
-          <div class="item">
-            <h4>Fin del día</h4>
-            <p class="muted mono" id="t-day">—</p>
-          </div>
-          <div class="item">
-            <h4>Fin de la semana</h4>
-            <p class="muted mono" id="t-week">—</p>
-          </div>
-          <div class="item">
-            <h4>Vida (estimado)</h4>
-            <p class="muted mono" id="t-life">—</p>
-            <p class="muted" id="life-date" style="margin-top: 8px; opacity: 0.9"></p>
-          </div>
-          <div class="item">
-            <h4>Semanas</h4>
-            <p class="muted">
-              <span class="mono">Vividas:</span> <span id="mm-lived-2">—</span><br />
-              <span class="mono">Restantes:</span> <span id="mm-left-2">—</span><br />
-              <span class="mono">Total:</span> <span id="mm-total-2">—</span>
-            </p>
-          </div>
-        </div>
+        <ol class="gh-feed" id="gh-feed"></ol>
+        <p class="muted" id="gh-state" role="status"></p>
 
         <div class="modal__actions">
-          <button class="action-btn action-btn--danger" data-action="close-mm" type="button">Close (Esc)</button>
+          <a class="action-btn" href="https://github.com/FelipeSaCh" target="_blank" rel="noreferrer noopener">Ver perfil</a>
+          <button class="action-btn" id="gh-retry" type="button" hidden>Reintentar</button>
+          <button class="action-btn action-btn--danger" data-action="close-activity" type="button">Cerrar (Esc)</button>
         </div>
       </div>
     </section>
@@ -717,11 +699,6 @@
     };
 
     const EMAIL = "andresfsc234@gmail.com";
-
-    // DANE (hombres) ~ 74,48 años. (usado como estimación para el Memento Mori)
-    const LIFE_EXPECTANCY_YEARS_CO_MALE = 74.48;
-
-    const BIRTH = new Date(2004, 0, 30, 0, 0, 0, 0); // 30 Jan 2004
 
     // ===== LinkedIn JSON fallback =====
     const defaultSummary =
@@ -888,152 +865,161 @@
       if (act === "close") popActions.hidePopover();
     });
 
-    // ===== Memento Mori =====
-    const popMemento = $("#memento");
-    $("#memento").addEventListener("click", (e) => {
+    // ===== Actividad en GitHub =====
+    const GH_USER = "FelipeSaCh";
+    const GH_WEEKS = 13;
+    const GH_CACHE_KEY = "gh-events-v1";
+    const GH_CACHE_MS = 60 * 60 * 1000; // la API sin token da 60 consultas/hora por IP
+    const popActivity = $("#activity");
+    let ghDayCounts = new Map();
+
+    popActivity.addEventListener("click", (e) => {
       const btn = e.target.closest("button[data-action]");
-      if (!btn) return;
-      if (btn.dataset.action === "close-mm") popMemento.hidePopover();
+      if (btn?.dataset.action === "close-activity") popActivity.hidePopover();
     });
+    $("#gh-retry").addEventListener("click", () => loadGhActivity());
 
-    function msToParts(ms) {
-      const s = Math.max(0, Math.floor(ms / 1000));
-      const days = Math.floor(s / 86400);
-      const hours = Math.floor((s % 86400) / 3600);
-      const mins = Math.floor((s % 3600) / 60);
-      const secs = s % 60;
-      return { days, hours, mins, secs };
+    function dayKey(d) {
+      return `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
     }
 
-    function fmtDHMS({ days, hours, mins, secs }) {
-      const hh = String(hours).padStart(2, "0");
-      const mm = String(mins).padStart(2, "0");
-      const ss = String(secs).padStart(2, "0");
-      return days > 0 ? `${days}d ${hh}:${mm}:${ss}` : `${hh}:${mm}:${ss}`;
+    async function fetchGhEvents() {
+      try {
+        const c = JSON.parse(sessionStorage.getItem(GH_CACHE_KEY));
+        if (c && Date.now() - c.t < GH_CACHE_MS) return c.events;
+      } catch {}
+      const res = await fetch(`https://api.github.com/users/${GH_USER}/events/public?per_page=100`, {
+        headers: { Accept: "application/vnd.github+json" },
+      });
+      if (res.status === 403 || res.status === 429) throw new Error("limit");
+      if (!res.ok) throw new Error("http");
+      const events = (await res.json()).map((e) => ({ type: e.type, repo: e.repo?.name || "", at: e.created_at }));
+      try {
+        sessionStorage.setItem(GH_CACHE_KEY, JSON.stringify({ t: Date.now(), events }));
+      } catch {}
+      return events;
     }
 
-    function endOfDay(now) {
-      const d = new Date(now);
-      d.setHours(23, 59, 59, 999);
+    // Columnas = semanas (domingo a sábado); la última es la semana actual.
+    function ghWindowStart(now = new Date()) {
+      const d = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      d.setDate(d.getDate() - d.getDay() - (GH_WEEKS - 1) * 7);
       return d;
     }
 
-    // Semana: termina Domingo 23:59:59 local
-    function endOfWeek(now) {
-      const d = new Date(now);
-      const day = d.getDay(); // 0=Dom
-      const daysToSunday = (7 - 1 - day + 7) % 7; // si hoy es domingo -> 0
-      const eod = endOfDay(d);
-      eod.setDate(eod.getDate() + daysToSunday);
-      return eod;
-    }
-
-    function lifeEndDate() {
-      const days = LIFE_EXPECTANCY_YEARS_CO_MALE * 365.2425;
-      return new Date(BIRTH.getTime() + days * 86400000);
-    }
-
-    function weeksTotals() {
-      const totalDays = LIFE_EXPECTANCY_YEARS_CO_MALE * 365.2425;
-      const totalWeeks = Math.round(totalDays / 7);
-      return totalWeeks;
-    }
-
-    function calcWeeks(now) {
-      const totalWeeks = weeksTotals();
-      const livedWeeks = Math.max(0, Math.floor((now - BIRTH) / 604800000));
-      const leftWeeks = Math.max(0, totalWeeks - livedWeeks);
-      const currentWeekIndex = Math.min(totalWeeks - 1, livedWeeks); // semana actual
-      return { totalWeeks, livedWeeks, leftWeeks, currentWeekIndex };
-    }
-
-    function drawMementoGrid(now) {
-      const c = $("#mm-canvas");
+    function drawGhGrid() {
+      const c = $("#gh-canvas");
       if (!c) return;
-
-      const ctx = c.getContext("2d");
       const dpr = Math.max(1, window.devicePixelRatio || 1);
-
       const cssW = c.clientWidth || c.width;
-      const cssH = c.clientHeight || c.height;
-
+      const gap = 3;
+      const cell = Math.max(4, Math.floor((cssW - gap * (GH_WEEKS - 1)) / GH_WEEKS));
+      const cssH = 7 * cell + 6 * gap;
+      c.style.height = `${cssH}px`;
       c.width = Math.floor(cssW * dpr);
       c.height = Math.floor(cssH * dpr);
+      const ctx = c.getContext("2d");
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const { totalWeeks, livedWeeks, currentWeekIndex } = calcWeeks(now);
+      const accent = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#2be4ea";
+      const levels = ["rgba(255,255,255,0.12)", accent + "59", accent + "a6", accent];
+      const today = new Date();
+      const day = ghWindowStart(today);
 
-      const cols = 52;
-      const rows = Math.ceil(totalWeeks / cols);
-
-      const pad = 6;
-      const w = cssW - pad * 2;
-      const h = cssH - pad * 2;
-
-      const gap = 1;
-      const cellW = Math.floor((w - gap * (cols - 1)) / cols);
-      const cellH = Math.floor((h - gap * (rows - 1)) / rows);
-      const cell = Math.max(1, Math.min(cellW, cellH));
-
-      const gridW = cols * cell + gap * (cols - 1);
-      const gridH = rows * cell + gap * (rows - 1);
-
-      const ox = Math.floor((cssW - gridW) / 2);
-      const oy = Math.floor((cssH - gridH) / 2);
-
-      const styles = getComputedStyle(document.documentElement);
-      const livedColor = styles.getPropertyValue("--accent").trim() || "#2be4ea";
-      const leftColor = "rgba(255,255,255,0.12)";
-      const nowColor = styles.getPropertyValue("--colors-tertiary--500").trim() || "#fed33f";
-
-      ctx.clearRect(0, 0, cssW, cssH);
-
-      for (let i = 0; i < totalWeeks; i++) {
-        const r = Math.floor(i / cols);
-        const col = i % cols;
-        const x = ox + col * (cell + gap);
-        const y = oy + r * (cell + gap);
-
-        const isLived = i < livedWeeks;
-        const isNow = i === currentWeekIndex;
-
-        ctx.fillStyle = isNow ? nowColor : isLived ? livedColor : leftColor;
-        ctx.fillRect(x, y, cell, cell);
+      for (let col = 0; col < GH_WEEKS; col++) {
+        for (let row = 0; row < 7; row++) {
+          if (day <= today) {
+            const n = ghDayCounts.get(dayKey(day)) || 0;
+            ctx.fillStyle = levels[n === 0 ? 0 : n === 1 ? 1 : n < 4 ? 2 : 3];
+            ctx.fillRect(col * (cell + gap), row * (cell + gap), cell, cell);
+          }
+          day.setDate(day.getDate() + 1);
+        }
       }
     }
 
-    function updateMemento(now = new Date()) {
-      const { totalWeeks, livedWeeks, leftWeeks } = calcWeeks(now);
+    const GH_LABELS = {
+      PushEvent: "Push",
+      PullRequestEvent: "Pull request",
+      CreateEvent: "Creó rama o repo",
+      ReleaseEvent: "Publicó versión",
+      IssuesEvent: "Issue",
+      ForkEvent: "Fork",
+      WatchEvent: "Star",
+    };
 
-      $("#mm-sub").textContent = `Nacido: 30/01/2004 · Total: ${totalWeeks} semanas`;
-      $("#mm-lived").textContent = `${livedWeeks}`;
-      $("#mm-left").textContent = `${leftWeeks}`;
+    function timeAgo(iso) {
+      const mins = Math.max(0, Math.round((Date.now() - new Date(iso)) / 60000));
+      const rtf = new Intl.RelativeTimeFormat("es", { numeric: "auto" });
+      if (mins < 60) return rtf.format(-mins, "minute");
+      if (mins < 1440) return rtf.format(-Math.round(mins / 60), "hour");
+      return rtf.format(-Math.round(mins / 1440), "day");
+    }
 
-      $("#mm-lived-2").textContent = `${livedWeeks}`;
-      $("#mm-left-2").textContent = `${leftWeeks}`;
-      $("#mm-total-2").textContent = `${totalWeeks}`;
+    function renderGhFeed(events) {
+      const list = $("#gh-feed");
+      list.replaceChildren();
+      // Mismo tipo, repo y día: una sola fila con contador.
+      const groups = new Map();
+      events.forEach((e) => {
+        const k = `${e.type}|${e.repo}|${dayKey(new Date(e.at))}`;
+        const g = groups.get(k);
+        if (g) g.n++;
+        else groups.set(k, { ...e, n: 1 });
+      });
+      [...groups.values()].slice(0, 10).forEach((e) => {
+        const li = document.createElement("li");
+        li.className = "gh-feed__row";
+        const kind = document.createElement("span");
+        kind.className = "mono";
+        kind.textContent = (GH_LABELS[e.type] || "Actividad") + (e.n > 1 ? ` ×${e.n}` : "");
+        const repo = /^[\w.-]+\/[\w.-]+$/.test(e.repo) ? document.createElement("a") : document.createElement("span");
+        repo.className = "gh-feed__repo";
+        repo.textContent = e.repo;
+        if (repo.tagName === "A") {
+          repo.href = `https://github.com/${e.repo}`;
+          repo.target = "_blank";
+          repo.rel = "noreferrer noopener";
+        }
+        const when = document.createElement("time");
+        when.className = "muted";
+        when.dateTime = e.at;
+        when.textContent = timeAgo(e.at);
+        li.append(kind, repo, when);
+        list.append(li);
+      });
+    }
 
-      drawMementoGrid(now);
-
-      const eod = endOfDay(now);
-      const eow = endOfWeek(now);
-      const eol = lifeEndDate();
-
-      $("#t-day").textContent = fmtDHMS(msToParts(eod - now));
-      $("#t-week").textContent = fmtDHMS(msToParts(eow - now));
-
-      const lifeMs = eol - now;
-      const lifeParts = msToParts(lifeMs);
-      $("#t-life").textContent =
-        lifeMs <= 0
-          ? "00:00:00"
-          : `${lifeParts.days}d ${String(lifeParts.hours).padStart(2, "0")}:${String(lifeParts.mins).padStart(2, "0")}:${String(lifeParts.secs).padStart(2, "0")}`;
-
-      $("#life-date").textContent = `Fecha estimada: ${eol.toLocaleString("es-CO", {
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-      })} · (Usando ${LIFE_EXPECTANCY_YEARS_CO_MALE} años)`;
+    async function loadGhActivity() {
+      const state = $("#gh-state");
+      const retry = $("#gh-retry");
+      retry.hidden = true;
+      state.textContent = "Consultando GitHub…";
+      try {
+        const events = await fetchGhEvents();
+        const start = ghWindowStart();
+        ghDayCounts = new Map();
+        let total = 0;
+        events.forEach((e) => {
+          const at = new Date(e.at);
+          if (at < start) return;
+          total++;
+          ghDayCounts.set(dayKey(at), (ghDayCounts.get(dayKey(at)) || 0) + 1);
+        });
+        $("#gh-events").textContent = String(total);
+        $("#gh-days").textContent = String(ghDayCounts.size);
+        $("#gh-canvas").setAttribute("aria-label", `${total} eventos en ${ghDayCounts.size} días de las últimas ${GH_WEEKS} semanas`);
+        drawGhGrid();
+        renderGhFeed(events);
+        state.textContent = events.length ? "" : "Sin actividad pública reciente.";
+      } catch (err) {
+        $("#gh-sub").textContent = "No se pudo cargar la actividad.";
+        state.textContent =
+          err.message === "limit"
+            ? "GitHub limitó las consultas desde tu red. Prueba de nuevo en unos minutos."
+            : "No se pudo consultar GitHub. Revisa tu conexión.";
+        retry.hidden = false;
+      }
     }
 
     function filterProjects(query) {
@@ -1180,8 +1166,8 @@
         pop.matches(":popover-open") ? pop.hidePopover() : pop.showPopover();
       }
 
-      if (e.key === "m" || e.key === "M") {
-        const pop = $("#memento");
+      if (e.key === "g" || e.key === "G") {
+        const pop = $("#activity");
         pop.matches(":popover-open") ? pop.hidePopover() : pop.showPopover();
       }
 
@@ -1201,7 +1187,7 @@
 
       if (e.key === "Escape") {
         if (popActions.matches(":popover-open")) popActions.hidePopover();
-        if (popMemento.matches(":popover-open")) popMemento.hidePopover();
+        if (popActivity.matches(":popover-open")) popActivity.hidePopover();
         if (popCv.matches(":popover-open")) popCv.hidePopover();
       }
     });
@@ -1263,12 +1249,12 @@
       const start = (location.hash || "#about").replace("#", "");
       navigate(start, { pushHash: false });
 
-      updateMemento(new Date());
-      setInterval(() => updateMemento(new Date()), 1000);
+      drawGhGrid();
+      loadGhActivity();
 
-      // Recalcular grid en resize (Memento) y refrescar embeds
+      // Recalcular grid en resize y refrescar embeds
       window.addEventListener("resize", () => {
-        updateMemento(new Date());
+        drawGhGrid();
         ensureInstagramEmbed();
       });
 

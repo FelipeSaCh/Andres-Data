@@ -10,7 +10,7 @@ Idioma de la interfaz y del contenido: **español**. Código y nombres de clases
 |---|---|---|
 | Página única | `index.html` (~1750 líneas) | Esqueleto `app-skeleton` → `app-header`, `aside` con `nav-rail`, `main#stage` |
 | Secciones | `<section class="page" data-page>` | `about`, `stack`, `experience`, `projects`, `education`, `certs`, `contact`, `instagram`, `spotify`. Solo una tiene `is-active` |
-| Navegación | `button[data-go="id"]` + teclas 1–9 | `U` acciones, `M` memento, `C` CV (popovers nativos con `popover="auto"`) |
+| Navegación | `button[data-go="id"]` + teclas 1–8 | `U` acciones, `G` actividad de GitHub, `C` CV (popovers nativos con `popover="auto"`) |
 | Datos | `linkedin-data.json` | Lo regenera `scripts/linkedin_fetch.py` vía `.github/workflows/update-data.yml`. **No editar a mano** |
 | JS | `<script>` inline al final de `index.html` | Helpers `$`, `$$`, `toast()`; `fetch("linkedin-data.json", {cache:"no-store"})` |
 | CSS | `styles/styles.css` (~1340 líneas) | Tema oscuro con tokens `--colors-*`. El `<style>` de `index.html` (≈ líneas 1292–1447) **no es de la página**: está dentro de la plantilla JS del CV imprimible (hoja clara de dos columnas) y debe quedarse ahí |
@@ -31,7 +31,7 @@ Idioma de la interfaz y del contenido: **español**. Código y nombres de clases
 index.html          marcado + contenido; sin CSS ni lógica larga
 styles/styles.css   tokens, base, layout, componentes (en ese orden)
 js/app.js           navegación, búsqueda, atajos, carga de datos
-js/                 un archivo por módulo si crece (memento.js, instagram.js…)
+js/                 un archivo por módulo si crece (github-activity.js, instagram.js…)
 assets/             imágenes, íconos, CV en PDF
 scripts/            solo Python de datos (CI)
 ```
@@ -79,7 +79,7 @@ Estética de **consola de datos / HUD retro** sobre fondo oscuro: ya está en la
 - Un único momento orquestado: la entrada del hero al cargar. Nada de fade-in en cada sección ni hover en cada tarjeta.
 - Movimiento que responde a una acción (cambiar de sección, abrir un popover, copiar) sí: 150–250 ms, `ease-out`, y solo `opacity`/`transform`.
 - `prefers-reduced-motion: reduce` desactiva todo lo anterior y los fondos animados.
-- El canvas de fondo / memento no puede bloquear la interacción ni bajar de 60 fps en un móvil medio; pausar si la pestaña no está visible.
+- El canvas de fondo / actividad no puede bloquear la interacción ni bajar de 60 fps en un móvil medio; pausar si la pestaña no está visible.
 
 ### Responsive y accesibilidad (mínimo exigible)
 - Probar a 360, 768, 1280 y 1920 px. Sin scroll horizontal.
