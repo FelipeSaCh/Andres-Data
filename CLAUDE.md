@@ -20,7 +20,7 @@ Idioma de la interfaz y del contenido: **español**. Código y nombres de clases
 ### Deuda conocida (resolver antes de añadir funciones)
 1. ~~CSS sin dueño~~ Resuelto: el CSS vive en `styles/styles.css` con `<link>` relativo. No volver a meter estilos de la página en `index.html`.
 2. **CV imprimible.** Su CSS inline es independiente del tema oscuro; no mezclar clases (`.page` existe en ambos: en la web es la sección, en el CV es la hoja). Si se refactoriza, prefijar las del CV (`cv-page`, `cv-left`).
-3. **Identidad.** El nombre definitivo es **Andrés Sánchez**. «César Reyes» viene del repo clonado como origen y no debe aparecer. Quedan por actualizar con datos reales: el email de contacto (`EMAIL` en `index.html`), `PUBLIC_ID` en `scripts/linkedin_fetch.py` y el contenido de `linkedin-data.json`, que hoy es el perfil de César.
+3. **Identidad.** El nombre definitivo es **Andrés Sánchez**. «César Reyes» viene del repo clonado como origen y no debe aparecer. `PUBLIC_ID` ya apunta al perfil de Andrés. Falta comprobar el email de contacto (`EMAIL` en `index.html`) y que `linkedin-data.json` ya no sea el perfil de César.
 4. **Tokens sin definir.** Declarar todas las `--colors-*` usadas (p. ej. `--colors-tertiary--500`) en un único `:root`.
 5. **Estilos inline** (`style="…"`, ~40) → pasar a clases.
 6. `js/background.py` es un prototipo de Pygame, no forma parte de la web. Moverlo fuera o documentarlo.
@@ -101,13 +101,12 @@ Estética de **consola de datos / HUD retro** sobre fondo oscuro: ya está en la
 - `linkedin-data.json` solo lo toca el workflow; los commits automáticos llevan `[skip ci]`.
 - No introducir contenido inventado (cargos, métricas, certificados). Si falta un dato, dejar el campo vacío y avisar.
 
-### Commits y pull requests
-- **Nunca push directo a `master`/`main`.** Cada push a esas ramas ejecuta el workflow `update-data.yml`, que **sobrescribe `linkedin-data.json`** con el perfil de `PUBLIC_ID`. Mientras ese ID no sea el de Andrés, un push a `master` destruye los datos propios.
-- Trabajar en ramas (`feat/…`, `fix/…`, `chore/…`). Los pushes a ramas no disparan el workflow.
-- **Se hace commit** al terminar una unidad coherente y verificada (se vio renderizada). **Se abre pull request** cuando el cambio toca `index.html`, `styles/styles.css`, `scripts/` o `.github/`, o cuando cambia datos de contacto/enlaces públicos. Para cambios solo de `CLAUDE.md` o de documentación basta commit en rama.
-- Un PR = un propósito. Descripción con: qué cambia, cómo se comprobó (viewport y secciones vistas) y riesgos conocidos.
-- **No se hace merge sin que Andrés lo apruebe.** Claude abre el PR y se detiene.
-- Antes de pedir merge, comprobar que `PUBLIC_ID` apunta al perfil de Andrés o que el workflow está desactivado.
+### Commits y ramas
+- **Se trabaja directamente en `master`.** No crear ramas ni pull requests por defecto: alargan el paso a producción. Ramas y PR solo cuando Andrés lo pida de forma explícita.
+- Hacer `git pull` solo cuando haga falta (antes de empezar si hay riesgo de que el remoto haya cambiado, o ante un rechazo de push). No como paso rutinario.
+- **Se hace commit** al terminar una unidad coherente y verificada (se vio renderizada). Si no se pudo ver renderizada, decirlo en el mensaje de cierre.
+- Cada push a `master` ejecuta `update-data.yml` (runner `self-hosted`), que regenera `linkedin-data.json` con el perfil de `PUBLIC_ID` (hoy `andressanchez1013`). No cambiar `PUBLIC_ID` sin avisar, y revisar el JSON si el workflow falla.
+- Si se abre un PR por petición expresa: un PR = un propósito, con descripción de qué cambia, cómo se comprobó y riesgos. Claude no hace merge sin que Andrés lo pida.
 
 ## 8. Orden de trabajo recomendado
 1. Sanear la base: mover CSS a `styles/styles.css`, arreglar el `<link>`, unificar identidad y tokens (sección 1).
