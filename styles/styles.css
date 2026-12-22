@@ -1011,6 +1011,7 @@
       cursor: pointer;
       clip-path: var(--ui-notch-path);
       max-width: 100%;
+      text-decoration: none;
     }
 
     .action-btn:hover,
