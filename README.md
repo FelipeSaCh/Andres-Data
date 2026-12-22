@@ -1,6 +1,6 @@
 # Andres-Data
 
-Portafolio personal de Andrés Sánchez. HTML, CSS y JavaScript planos, sin bundler ni framework. Se publica en GitHub Pages en `felipesach.dev` (ver `CNAME`).
+Portafolio personal de Andrés Sánchez. HTML, CSS y JavaScript planos, sin bundler ni framework. Se publica en GitHub Pages en `https://felipesach.github.io/Andres-Data/`.
 
 La interfaz y el contenido están en español.
 
