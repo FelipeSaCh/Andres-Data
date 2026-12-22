@@ -19,8 +19,7 @@
       max-width: 100%;
     }
 
-    html,
-    body {
+    :root {
       --colors-bg--100: #0e0b10;
       --colors-bg--300: #1e181e;
       --colors-bg--500: #191a1e;
@@ -50,9 +49,14 @@
           calc(100% - var(--ui-notch-amount) + 2px) 100%,
           0 100%);
 
+      --ui-glow-warm: 0 0 18px rgba(254, 211, 63, 0.22);
+
       --accent: var(--colors-secondary--500);
       --shadow: var(--colors-primary--500);
+    }
 
+    html,
+    body {
       height: 100%;
       margin: 0;
 
@@ -1263,33 +1267,8 @@
       padding-top: 85%;
     }
 
-    /* Cert list buttons */
-    .cert-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      padding: 10px 0;
-      border-bottom: 1px dashed rgba(232, 97, 90, 0.22);
-      min-width: 0;
-    }
-
-    .cert-row:last-child {
-      border-bottom: 0;
-    }
-
-    .cert-meta {
-      min-width: 220px;
-      max-width: 100%;
-      overflow-wrap: anywhere;
-    }
-
-    .cert-meta strong {
-      color: var(--colors-secondary--500);
-    }
-
-    .cert-actions {
+    /* Filas de botones */
+    .btn-row {
       display: inline-flex;
       gap: 8px;
       flex-wrap: wrap;
@@ -1357,7 +1336,7 @@
       color: var(--accent);
     }
 
-    .contact-card .cert-actions {
+    .contact-card .btn-row {
       margin-top: auto;
     }
 
@@ -1417,4 +1396,59 @@
 
     [hidden] {
       display: none;
+    }
+
+    /* Utilidades y variantes (antes eran estilos inline) */
+    .section-title--sm {
+      font-size: 1.05rem;
+    }
+
+    .muted--spaced {
+      margin-bottom: 10px;
+    }
+
+    .spacer {
+      height: 10px;
+    }
+
+    .lead {
+      font-size: 1.05rem;
+    }
+
+    .item--button {
+      width: 100%;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .mono--warm {
+      color: var(--colors-tertiary--500);
+    }
+
+    .dim {
+      opacity: 0.8;
+    }
+
+    .cyber-btn--warm {
+      color: var(--colors-tertiary--500);
+    }
+
+    .cyber-btn--warm .backdrop {
+      box-shadow: var(--ui-glow-warm);
+    }
+
+    .cyber-btn--warm kbd {
+      background: var(--colors-tertiary--500);
+    }
+
+    .cyber-btn--warm .glitch {
+      color: var(--colors-tertiary--500);
+    }
+
+    .ig-embed {
+      margin: 0;
+      width: 100%;
+      max-width: 100%;
+      background: rgba(0, 0, 0, 0.12);
+      border: 1px solid rgba(43, 228, 234, 0.25);
     }

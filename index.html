@@ -80,8 +80,8 @@
 
             <div class="divider"></div>
 
-            <h3 class="section-title" style="font-size: 1.05rem">Buscar</h3>
-            <p class="muted" style="margin-bottom: 10px">
+            <h3 class="section-title section-title--sm">Buscar</h3>
+            <p class="muted muted--spaced">
               Busca en skills y proyectos.
             </p>
             <div class="form-control">
@@ -105,42 +105,42 @@
               </span>
             </button>
 
-            <div style="height: 10px"></div>
+            <div class="spacer"></div>
 
-            <button class="cyber-btn" type="button" aria-label="Trayectoria en semanas" popovertarget="timeline"
-              popovertargetaction="show" id="timeline-btn-left" style="color: var(--colors-tertiary--500)">
-              <span class="backdrop" style="box-shadow: 0 0 18px rgba(254, 211, 63, 0.22)">
+            <button class="cyber-btn cyber-btn--warm" type="button" aria-label="Trayectoria en semanas" popovertarget="timeline"
+              popovertargetaction="show" id="timeline-btn-left">
+              <span class="backdrop">
                 <span class="corner"></span>
               </span>
-              <kbd style="background: var(--colors-tertiary--500)">T</kbd>
+              <kbd>T</kbd>
               <span>Trayectoria</span>
 
-              <span class="glitch" aria-hidden="true" style="color: var(--colors-tertiary--500)">
-                <span class="backdrop" style="box-shadow: 0 0 18px rgba(254, 211, 63, 0.22)">
+              <span class="glitch" aria-hidden="true">
+                <span class="backdrop">
                   <span class="corner"></span>
                 </span>
-                <kbd style="background: var(--colors-tertiary--500)">T</kbd>
+                <kbd>T</kbd>
                 <span class="letters">
                   <span>T</span><span>r</span><span>a</span><span>y</span><span>e</span><span>c</span><span>t</span><span>o</span><span>r</span><span>i</span><span>a</span>
                 </span>
               </span>
             </button>
 
-            <div style="height: 10px"></div>
+            <div class="spacer"></div>
 
-            <button class="cyber-btn" type="button" aria-label="Hoja de vida" popovertarget="cv"
-              popovertargetaction="show" id="cv-btn-left" style="color: var(--colors-tertiary--500)">
-              <span class="backdrop" style="box-shadow: 0 0 18px rgba(254, 211, 63, 0.22)">
+            <button class="cyber-btn cyber-btn--warm" type="button" aria-label="Hoja de vida" popovertarget="cv"
+              popovertargetaction="show" id="cv-btn-left">
+              <span class="backdrop">
                 <span class="corner"></span>
               </span>
-              <kbd style="background: var(--colors-tertiary--500)">C</kbd>
+              <kbd>C</kbd>
               <span>CV / Imprimir</span>
 
-              <span class="glitch" aria-hidden="true" style="color: var(--colors-tertiary--500)">
-                <span class="backdrop" style="box-shadow: 0 0 18px rgba(254, 211, 63, 0.22)">
+              <span class="glitch" aria-hidden="true">
+                <span class="backdrop">
                   <span class="corner"></span>
                 </span>
-                <kbd style="background: var(--colors-tertiary--500)">C</kbd>
+                <kbd>C</kbd>
                 <span class="letters">
                   <span>C</span><span>V</span><span>
                   </span><span>P</span><span>r</span><span>i</span><span>n</span><span>t</span>
@@ -167,7 +167,7 @@
 
                 <div class="divider"></div>
 
-                <div class="muted" id="summary" style="font-size: 1.05rem">
+                <div class="muted lead" id="summary">
                   <p>Cargando resumen…</p>
                 </div>
 
@@ -305,7 +305,7 @@
                       <li>Se apoya en motor_auditor, una librería propia que también funciona sin interfaz.</li>
                       <li>Instalador de Windows y pruebas con unittest.</li>
                     </ul>
-                    <div class="cert-actions">
+                    <div class="btn-row">
                       <a class="mini-btn" href="https://github.com/FelipeSaCh/ConciliadorDeToken" target="_blank" rel="noreferrer noopener">Ver app</a>
                       <a class="mini-btn" href="https://github.com/FelipeSaCh/motor_auditor" target="_blank" rel="noreferrer noopener">Ver librería</a>
                     </div>
@@ -319,7 +319,7 @@
                       <li>Librería motor_extractos con pruebas en pytest.</li>
                       <li>Interfaz por capas (ExtractosPDF) que la consume como paquete.</li>
                     </ul>
-                    <div class="cert-actions">
+                    <div class="btn-row">
                       <a class="mini-btn" href="https://github.com/FelipeSaCh/ExtractosPDF" target="_blank" rel="noreferrer noopener">Ver app</a>
                       <a class="mini-btn" href="https://github.com/FelipeSaCh/motor_extractos" target="_blank" rel="noreferrer noopener">Ver librería</a>
                     </div>
@@ -345,7 +345,7 @@
                       <li>Variables: día de la semana, rezagos de 1 y 7 días, media móvil y distancia al próximo vencimiento tributario.</li>
                       <li>Validación temporal con los últimos 7 días y métricas MAE, RMSE y wMAPE.</li>
                     </ul>
-                    <div class="cert-actions">
+                    <div class="btn-row">
                       <a class="mini-btn" href="https://github.com/FelipeSaCh/ProphetActivity" target="_blank" rel="noreferrer noopener">Ver notebook</a>
                     </div>
                   </article>
@@ -384,7 +384,7 @@
                   <article class="item contact-card contact-card--wide">
                     <h4>Correo</h4>
                     <a class="contact-card__value contact-card__value--lg" id="contact-email" href="mailto:andresfsc234@gmail.com">andresfsc234@gmail.com</a>
-                    <div class="cert-actions">
+                    <div class="btn-row">
                       <a class="mini-btn mini-btn--lg" href="mailto:andresfsc234@gmail.com">Escribir correo</a>
                       <button class="mini-btn mini-btn--lg" type="button" id="contact-copy">Copiar correo</button>
                     </div>
@@ -393,7 +393,7 @@
                   <article class="item contact-card">
                     <h4>WhatsApp</h4>
                     <a class="contact-card__value" href="https://wa.me/573023260360" target="_blank" rel="noreferrer noopener">+57 302 326 0360</a>
-                    <div class="cert-actions">
+                    <div class="btn-row">
                       <a class="mini-btn mini-btn--lg" href="https://wa.me/573023260360" target="_blank" rel="noreferrer noopener">Abrir WhatsApp</a>
                     </div>
                   </article>
@@ -401,7 +401,7 @@
                   <article class="item contact-card">
                     <h4>LinkedIn</h4>
                     <a class="contact-card__value" id="contact-linkedin" href="https://www.linkedin.com/in/andressanchez1013" target="_blank" rel="noreferrer noopener">andressanchez1013</a>
-                    <div class="cert-actions">
+                    <div class="btn-row">
                       <a class="mini-btn mini-btn--lg" href="https://www.linkedin.com/in/andressanchez1013" target="_blank" rel="noreferrer noopener">Abrir LinkedIn</a>
                     </div>
                   </article>
@@ -409,7 +409,7 @@
                   <article class="item contact-card">
                     <h4>GitHub</h4>
                     <a class="contact-card__value" href="https://github.com/FelipeSaCh" target="_blank" rel="noreferrer noopener">FelipeSaCh</a>
-                    <div class="cert-actions">
+                    <div class="btn-row">
                       <a class="mini-btn mini-btn--lg" href="https://github.com/FelipeSaCh" target="_blank" rel="noreferrer noopener">Abrir GitHub</a>
                     </div>
                   </article>
@@ -417,7 +417,7 @@
                   <article class="item contact-card">
                     <h4>Hoja de vida</h4>
                     <p class="contact-card__value">PDF de una página</p>
-                    <div class="cert-actions">
+                    <div class="btn-row">
                       <a class="mini-btn mini-btn--lg" href="assets/cv-andres-sanchez.pdf" download>Descargar CV</a>
                     </div>
                   </article>
@@ -452,7 +452,7 @@
 
                     <div class="divider"></div>
 
-                    <div class="cert-actions">
+                    <div class="btn-row">
                       <button class="mini-btn" type="button" id="open-instagram">
                         Abrir en Instagram
                       </button>
@@ -477,7 +477,7 @@
 
                     <div class="item">
                       <h4>Preview mini</h4>
-                      <p class="muted" style="margin-bottom: 10px">
+                      <p class="muted muted--spaced">
                         (Mismo embed, compacto)
                       </p>
                       <div class="ratio mini-ratio">
@@ -508,14 +508,14 @@
 
             <div class="divider"></div>
 
-            <button class="item" id="cv-card" type="button" popovertarget="cv" popovertargetaction="show"
-              style="width: 100%; text-align: left; cursor: pointer" aria-label="Abrir CV">
+            <button class="item item--button" id="cv-card" type="button" popovertarget="cv" popovertargetaction="show"
+              aria-label="Abrir CV">
               <h4>CV / Imprimir</h4>
               <p class="muted">Descarga o imprime mi hoja de vida en PDF.</p>
               <div class="divider"></div>
               <p class="muted">
-                <span class="mono" style="color: var(--colors-tertiary--500)">Atajo</span>
-                <span style="opacity: 0.8">:</span>
+                <span class="mono mono--warm">Atajo</span>
+                <span class="dim">:</span>
                 <span class="mono">C</span>
               </p>
             </button>
@@ -523,8 +523,8 @@
             <div class="divider"></div>
 
             <!-- TRAYECTORIA WIDGET -->
-            <button class="item" id="tl-card" type="button" popovertarget="timeline" popovertargetaction="show"
-              style="width: 100%; text-align: left; cursor: pointer" aria-label="Abrir trayectoria en semanas">
+            <button class="item item--button" id="tl-card" type="button" popovertarget="timeline" popovertargetaction="show"
+              aria-label="Abrir trayectoria en semanas">
               <div class="tl-header">
                 <h3 class="tl-title">Trayectoria</h3>
                 <span class="badge">2021 – hoy</span>
@@ -556,9 +556,9 @@
 
             <div class="divider"></div>
 
-            <p class="muted" style="margin: 0">
-              <span class="mono" style="color: var(--colors-tertiary--500)">NETWIRE_ID</span>
-              <span style="opacity: 0.8">:</span>
+            <p class="muted">
+              <span class="mono mono--warm">NETWIRE_ID</span>
+              <span class="dim">:</span>
               <span id="seed" class="muted"></span>
             </p>
           </div>
@@ -980,10 +980,10 @@
       // Si IG lo bloquea, el fallback link igual queda.
       const safe = permalink.split("?")[0];
       return `
-          <blockquote class="instagram-media"
+          <blockquote class="instagram-media ig-embed"
             data-instgrm-permalink="${safe}"
             data-instgrm-version="14"
-            style="background:rgba(0,0,0,0.12); border:1px solid rgba(43,228,234,0.25); margin:0; max-width:100%; width:100%;">
+            >
           </blockquote>
         `;
     }
