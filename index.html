@@ -721,7 +721,7 @@
     // DANE (hombres) ~ 74,48 años. (usado como estimación para el Memento Mori)
     const LIFE_EXPECTANCY_YEARS_CO_MALE = 74.48;
 
-    const BIRTH = new Date(2000, 0, 25, 0, 0, 0, 0); // 25 Jan 2000
+    const BIRTH = new Date(2004, 0, 30, 0, 0, 0, 0); // 30 Jan 2004
 
     // ===== LinkedIn JSON fallback =====
     const defaultSummary =
@@ -1005,7 +1005,7 @@
     function updateMemento(now = new Date()) {
       const { totalWeeks, livedWeeks, leftWeeks } = calcWeeks(now);
 
-      $("#mm-sub").textContent = `Nacido: 25/01/2000 · Total: ${totalWeeks} semanas`;
+      $("#mm-sub").textContent = `Nacido: 30/01/2004 · Total: ${totalWeeks} semanas`;
       $("#mm-lived").textContent = `${livedWeeks}`;
       $("#mm-left").textContent = `${leftWeeks}`;
 
