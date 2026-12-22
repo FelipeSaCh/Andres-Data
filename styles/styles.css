@@ -1313,6 +1313,54 @@
       color: var(--colors-tertiary--500);
     }
 
+    /* Contacto */
+    .contact-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .contact-list__row {
+      display: grid;
+      grid-template-columns: 8rem minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(43, 228, 234, 0.2);
+    }
+
+    .contact-list__label {
+      color: var(--colors-primary--200);
+    }
+
+    .contact-list__value {
+      color: inherit;
+      overflow-wrap: anywhere;
+    }
+
+    a.contact-list__value:hover,
+    a.contact-list__value:focus-visible {
+      color: var(--accent);
+    }
+
+    .mini-btn--lg {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+    }
+
+    @media (max-width: 600px) {
+      .contact-list__row {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+
+      .mini-btn--lg {
+        justify-self: start;
+        margin-top: 4px;
+      }
+    }
+
     /* CV preview frame */
     .cv-frame {
       width: 100%;

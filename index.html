@@ -357,22 +357,40 @@
               <!-- CONTACT -->
               <section class="page" id="contact" data-page>
                 <h2 class="section-title">Contacto</h2>
-                <p class="muted">
-                  Escríbeme por <a class="link" id="contact-linkedin" href="https://www.linkedin.com" target="_blank" rel="noreferrer">LinkedIn</a>
-                </p>
+                <p class="muted">El correo es la vía más directa. También me encuentras en LinkedIn y GitHub.</p>
 
                 <div class="divider"></div>
 
-                <div class="item">
-                  <h4>Mensaje rápido</h4>
-                  <p class="muted">“Hola Andrés, vi tu perfil y me gustaría hablar sobre…”</p>
-                </div>
+                <ul class="contact-list">
+                  <li class="contact-list__row">
+                    <span class="contact-list__label">Correo</span>
+                    <a class="contact-list__value" id="contact-email" href="mailto:andresfsc234@gmail.com">andresfsc234@gmail.com</a>
+                    <button class="mini-btn mini-btn--lg" type="button" id="contact-copy">Copiar correo</button>
+                  </li>
+                  <li class="contact-list__row">
+                    <span class="contact-list__label">LinkedIn</span>
+                    <a class="contact-list__value" id="contact-linkedin" href="https://www.linkedin.com/in/andressanchez1013" target="_blank" rel="noreferrer noopener">linkedin.com/in/andressanchez1013</a>
+                    <a class="mini-btn mini-btn--lg" href="https://www.linkedin.com/in/andressanchez1013" target="_blank" rel="noreferrer noopener">Abrir LinkedIn</a>
+                  </li>
+                  <li class="contact-list__row">
+                    <span class="contact-list__label">GitHub</span>
+                    <a class="contact-list__value" href="https://github.com/FelipeSaCh" target="_blank" rel="noreferrer noopener">github.com/FelipeSaCh</a>
+                    <a class="mini-btn mini-btn--lg" href="https://github.com/FelipeSaCh" target="_blank" rel="noreferrer noopener">Abrir GitHub</a>
+                  </li>
+                  <li class="contact-list__row">
+                    <span class="contact-list__label">Hoja de vida</span>
+                    <span class="contact-list__value">PDF de una página</span>
+                    <a class="mini-btn mini-btn--lg" href="assets/cv-andres-sanchez.pdf" download>Descargar CV</a>
+                  </li>
+                  <li class="contact-list__row">
+                    <span class="contact-list__label">Ubicación</span>
+                    <span class="contact-list__value">Medellín, Colombia</span>
+                  </li>
+                </ul>
 
                 <div class="divider"></div>
 
-                <p class="muted" style="text-align: center; opacity: 0.9">
-                  © <span id="year"></span> Andrés Sánchez
-                </p>
+                <p class="muted">© <span id="year"></span> Andrés Sánchez</p>
               </section>
 
               <!-- INSTAGRAM -->
@@ -679,13 +697,13 @@
     $("#year").textContent = new Date().getFullYear();
 
     let LINKS = {
-      linkedin: "https://www.linkedin.com",
-      github: "https://github.com/caesar-dat-com",
+      linkedin: "https://www.linkedin.com/in/andressanchez1013",
+      github: "https://github.com/FelipeSaCh",
       instagram: "https://www.instagram.com/caesar__palace/?__pwa=1",
       spotify: "https://open.spotify.com/user/31hu2kdccm2vguqtnndm5ecgc2jy?si=fdb28cbfe7b0495b",
     };
 
-    const EMAIL = ""; // pendiente: poner el email de contacto de Andrés
+    const EMAIL = "andresfsc234@gmail.com";
 
     // DANE (hombres) ~ 74,48 años. (usado como estimación para el Memento Mori)
     const LIFE_EXPECTANCY_YEARS_CO_MALE = 74.48;
@@ -1019,6 +1037,15 @@
       filterProjects(q);
     });
 
+    $("#contact-copy").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(EMAIL);
+        toast("CORREO COPIADO");
+      } catch {
+        toast("NO SE PUDO COPIAR");
+      }
+    });
+
     // Instagram + Spotify helpers
     function normalizeInstagramEmbedUrl(url) {
       // Instagram permite /embed para perfil
@@ -1208,7 +1235,6 @@
       );
 
       if (data.publicProfileUrl) LINKS.linkedin = data.publicProfileUrl;
-      $("#contact-linkedin").href = LINKS.linkedin;
 
       allSkills = (data.skills || []).map((s) => ({ name: s.name || "" })).filter((s) => s.name);
 
