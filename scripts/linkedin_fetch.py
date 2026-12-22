@@ -12,7 +12,7 @@ except ImportError:
 
 # ✅ PON AQUÍ tu PUBLIC_ID real (la parte después de /in/ en tu URL)
 # Ejemplo: https://www.linkedin.com/in/cesar-reyes-123456789/  -> "cesar-reyes-123456789"
-PUBLIC_ID = "cesar-reyes-8a60622b2"
+PUBLIC_ID = "andressanchez1013"
 
 
 def safe_str(x):
