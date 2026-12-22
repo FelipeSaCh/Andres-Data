@@ -46,8 +46,8 @@
                   </button>
                 </li>
                 <li>
-                  <button type="button" data-go="stack">
-                    <span>Stack</span><span class="badge">2</span>
+                  <button type="button" data-go="projects">
+                    <span>Proyectos</span><span class="badge">2</span>
                   </button>
                 </li>
                 <li>
@@ -56,8 +56,8 @@
                   </button>
                 </li>
                 <li>
-                  <button type="button" data-go="projects">
-                    <span>Proyectos</span><span class="badge">4</span>
+                  <button type="button" data-go="stack">
+                    <span>Stack</span><span class="badge">4</span>
                   </button>
                 </li>
                 <li>
@@ -119,9 +119,9 @@
                 <span class="backdrop" style="box-shadow: 0 0 18px rgba(254, 211, 63, 0.22)">
                   <span class="corner"></span>
                 </span>
-                <kbd style="background: var(--colors-tertiary--500)">M</kbd>
+                <kbd style="background: var(--colors-tertiary--500)">T</kbd>
                 <span class="letters">
-                  <span>M</span><span>e</span><span>m</span><span>e</span><span>n</span><span>t</span><span>o</span>
+                  <span>T</span><span>r</span><span>a</span><span>y</span><span>e</span><span>c</span><span>t</span><span>o</span><span>r</span><span>i</span><span>a</span>
                 </span>
               </span>
             </button>
@@ -195,64 +195,83 @@
               <!-- STACK -->
               <section class="page" id="stack" data-page>
                 <h2 class="section-title">Stack</h2>
-                <p class="muted">Lenguajes, librerías y herramientas que uso.</p>
+                <p class="muted">Lenguajes, librerías y herramientas que uso, por área.</p>
 
                 <div class="divider"></div>
 
-                <div class="grid-2">
-                  <div>
-                    <h3 class="section-title" style="font-size: 1.05rem">
-                      Todas las skills
-                    </h3>
-                    <ul id="skills" class="chip-list" style="margin-top: 10px"></ul>
-                    <p class="muted" id="skills-empty" style="display: none; margin-top: 10px">
-                      No hay skills para mostrar.
-                    </p>
-                  </div>
-
-                  <div>
-                    <h3 class="section-title" style="font-size: 1.05rem">
-                      Skills clave
-                    </h3>
-                    <ul class="chip-list" style="margin-top: 10px" id="core-skills">
+                <div class="stack-groups">
+                  <div class="stack-group">
+                    <h3 class="stack-group__title">Lenguajes y scripting</h3>
+                    <ul class="chip-list">
                       <li class="chip">Python</li>
                       <li class="chip">SQL</li>
+                      <li class="chip">JavaScript</li>
                       <li class="chip">VBA</li>
-                      <li class="chip">SAP</li>
-                      <li class="chip">PySide6</li>
+                      <li class="chip">VBScript</li>
+                    </ul>
+                  </div>
+                  <div class="stack-group">
+                    <h3 class="stack-group__title">Desarrollo y datos</h3>
+                    <ul class="chip-list">
+                      <li class="chip">PySide6 (Qt)</li>
                       <li class="chip">pandas</li>
+                      <li class="chip">openpyxl</li>
+                      <li class="chip">ReportLab</li>
+                      <li class="chip">pdfplumber</li>
+                      <li class="chip">Scikit-Learn</li>
+                      <li class="chip">unittest</li>
                       <li class="chip">Git / GitHub</li>
+                      <li class="chip">Nuitka</li>
+                      <li class="chip">Inno Setup</li>
+                    </ul>
+                  </div>
+                  <div class="stack-group">
+                    <h3 class="stack-group__title">Automatización, ERP e IA</h3>
+                    <ul class="chip-list">
+                      <li class="chip">SAP ERP</li>
+                      <li class="chip">SAP Scripting</li>
+                      <li class="chip">Glide Apps</li>
                       <li class="chip">Power Apps</li>
+                      <li class="chip">Claude API</li>
+                      <li class="chip">Prompt Engineering</li>
+                      <li class="chip">BI Dashboards</li>
                     </ul>
                   </div>
                 </div>
+
+                <p class="muted" id="stack-empty" hidden>
+                  Sin resultados para "<span data-query></span>".
+                  <button class="link-btn" type="button" data-clear-search>Borrar búsqueda</button>
+                </p>
               </section>
 
               <!-- EXPERIENCE -->
               <section class="page" id="experience" data-page>
                 <h2 class="section-title">Experiencia</h2>
-                <p class="muted">Rol actual y práctica en planta.</p>
+                <p class="muted">Rol actual y práctica en planta, con el resultado de cada trabajo.</p>
 
                 <div class="divider"></div>
 
                 <div class="cards" id="experience-cards">
                   <article class="item">
                     <h4>Desarrollador de software – Asesorías Contables y Tributarias Florida Nueva <span class="badge">Actual</span></h4>
-                    <p class="muted">Aplicaciones de escritorio en Python</p>
+                    <p class="muted">feb 2026 – actualidad · Aplicaciones de escritorio en Python</p>
                     <ul class="detail-list">
-                      <li>Automatización de la nómina.</li>
-                      <li>Automatización de conciliaciones bancarias.</li>
-                      <li>Auditoría de facturas electrónicas de la DIAN.</li>
+                      <li>Balance: liquida nómina, prestaciones y seguridad social. El cierre mensual por empresa pasó de 10 a 5 horas.</li>
+                      <li>Automaticé las conciliaciones bancarias y de cuentas por pagar. Una conciliación pasó de 3 horas a 45 minutos.</li>
+                      <li>Auditor: concilia las facturas de la DIAN con la contabilidad y marca alertas de retención e IVA.</li>
+                      <li>Modo multiusuario en red con roles y contraseñas con hash, e instalador que se actualiza solo.</li>
                     </ul>
                   </article>
 
                   <article class="item">
-                    <h4>Practicante y trabajo de grado – Gaseosas Lux, Postobón</h4>
-                    <p class="muted">Área de Mantenimiento</p>
+                    <h4>Practicante de Desarrollo y Automatización – Gaseosas Lux, Postobón</h4>
+                    <p class="muted">ago 2025 – feb 2026 · Área de Mantenimiento · incluye el trabajo de grado</p>
                     <ul class="detail-list">
-                      <li>Automatización con VBA y SAP Scripting del control de inventarios de repuestos.</li>
-                      <li>Seguimiento de solicitudes de pedido e indicadores de cumplimiento del área.</li>
-                      <li>Llevé código a una operación real de planta.</li>
+                      <li>Con VBA, VBScript y SAP Scripting, la consulta de stock de 593 materiales pasó de 16 a 4 horas.</li>
+                      <li>Normalicé los códigos de Tetra Pak y automaticé el informe de stock por planta: de 6-8 horas a 2 minutos.</li>
+                      <li>Scripts conectados a SAP que envían por correo el seguimiento de solicitudes de pedido, sin intervención manual.</li>
+                      <li>Indicadores de cumplimiento del área en tableros de BI para la gerencia de mantenimiento.</li>
                     </ul>
                   </article>
                 </div>
@@ -331,6 +350,11 @@
                     </div>
                   </article>
                 </div>
+
+                <p class="muted" id="projects-empty" hidden>
+                  Sin resultados para "<span data-query></span>".
+                  <button class="link-btn" type="button" data-clear-search>Borrar búsqueda</button>
+                </p>
               </section>
 
               <!-- EDUCATION -->
@@ -343,8 +367,8 @@
                 <div class="cards" id="education-cards">
                   <article class="item">
                     <h4>Ingeniería de Software</h4>
-                    <p class="muted">Institución Universitaria Pascual Bravo · Medellín, Antioquia</p>
-                    <p class="muted" style="margin-top: 8px">Graduado.</p>
+                    <p class="muted">Institución Universitaria Pascual Bravo · Medellín, Antioquia · ene 2021 – sep 2026</p>
+                    <p class="muted">Graduado el 17 de septiembre de 2026.</p>
                   </article>
                 </div>
               </section>
@@ -352,7 +376,7 @@
               <!-- CONTACT -->
               <section class="page" id="contact" data-page>
                 <h2 class="section-title">Contacto</h2>
-                <p class="muted">El correo es la vía más directa. También me encuentras en LinkedIn y GitHub.</p>
+                <p class="muted">Estoy en Medellín, Colombia. El correo es la vía más directa; también me encuentras en WhatsApp, LinkedIn y GitHub.</p>
 
                 <div class="divider"></div>
 
@@ -363,6 +387,14 @@
                     <div class="cert-actions">
                       <a class="mini-btn mini-btn--lg" href="mailto:andresfsc234@gmail.com">Escribir correo</a>
                       <button class="mini-btn mini-btn--lg" type="button" id="contact-copy">Copiar correo</button>
+                    </div>
+                  </article>
+
+                  <article class="item contact-card">
+                    <h4>WhatsApp</h4>
+                    <a class="contact-card__value" href="https://wa.me/573023260360" target="_blank" rel="noreferrer noopener">+57 302 326 0360</a>
+                    <div class="cert-actions">
+                      <a class="mini-btn mini-btn--lg" href="https://wa.me/573023260360" target="_blank" rel="noreferrer noopener">Abrir WhatsApp</a>
                     </div>
                   </article>
 
@@ -390,10 +422,6 @@
                     </div>
                   </article>
 
-                  <article class="item contact-card">
-                    <h4>Ubicación</h4>
-                    <p class="contact-card__value">Medellín, Colombia</p>
-                  </article>
                 </div>
 
                 <div class="divider"></div>
@@ -572,7 +600,7 @@
         <div class="tl-phases">
           <article class="item">
             <h4>Ingeniería de Software</h4>
-            <p class="muted">Institución Universitaria Pascual Bravo · ene 2021 – sep 2026</p>
+            <p class="muted">Institución Universitaria Pascual Bravo · ene 2021 – 17 sep 2026</p>
             <p>Trabajo de grado: automatización de inventarios en SAP con VBA.</p>
           </article>
           <article class="item">
@@ -673,7 +701,6 @@
       ],
     };
 
-    let allSkills = [];
     let loadedProfile = null;
 
     async function loadLinkedIn() {
@@ -686,29 +713,6 @@
         console.warn("LinkedIn JSON fallback:", e);
         return fallback;
       }
-    }
-
-    function renderSkills(list, query = "") {
-      const ul = $("#skills");
-      const empty = $("#skills-empty");
-      if (!ul) return;
-      ul.innerHTML = "";
-
-      const q = query.trim().toLowerCase();
-      const filtered = !q ? list : list.filter((s) => (s?.name || "").toLowerCase().includes(q));
-
-      if (!filtered.length) {
-        empty.style.display = "block";
-        return;
-      }
-      empty.style.display = "none";
-
-      filtered.slice(0, 90).forEach((skill) => {
-        const li = document.createElement("li");
-        li.className = "chip";
-        li.textContent = skill.name;
-        ul.appendChild(li);
-      });
     }
 
     function escapeHtml(str) {
@@ -818,7 +822,7 @@
     // Fechas del CV (mes de inicio y fin). Una fila por año y 52 columnas por fila.
     const TL_START_YEAR = 2021;
     const TL_PHASES = [
-      { id: "uni", label: "Estudios de Ingeniería de Software", from: new Date(2021, 0, 1), to: new Date(2026, 8, 30) },
+      { id: "uni", label: "Estudios de Ingeniería de Software", from: new Date(2021, 0, 1), to: new Date(2026, 8, 17) },
       { id: "intern", label: "Prácticas en Postobón", from: new Date(2025, 7, 1), to: new Date(2026, 1, 1) },
       { id: "job", label: "Trabajo en Florida Nueva", from: new Date(2026, 1, 1), to: null },
     ];
@@ -911,18 +915,45 @@
     tlCanvas.addEventListener("pointermove", describeTimelineCell);
     tlCanvas.addEventListener("pointerdown", describeTimelineCell);
 
+    function showEmpty(el, query, hasResults) {
+      el.hidden = hasResults || !query.trim();
+      el.querySelector("[data-query]").textContent = query.trim();
+    }
+
     function filterProjects(query) {
       const q = query.trim().toLowerCase();
-      $$("#projects-cards .item").forEach((card) => {
+      const cards = $$("#projects-cards .item");
+      cards.forEach((card) => {
         card.hidden = !!q && !card.textContent.toLowerCase().includes(q);
       });
+      showEmpty($("#projects-empty"), query, cards.some((c) => !c.hidden));
     }
+
+    function filterStack(query) {
+      const q = query.trim().toLowerCase();
+      const chips = $$("#stack .chip");
+      chips.forEach((chip) => {
+        chip.hidden = !!q && !chip.textContent.toLowerCase().includes(q);
+      });
+      $$("#stack .stack-group").forEach((g) => {
+        g.hidden = !g.querySelector(".chip:not([hidden])");
+      });
+      showEmpty($("#stack-empty"), query, chips.some((c) => !c.hidden));
+    }
+
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest("[data-clear-search]")) return;
+      const input = $("#search");
+      input.value = "";
+      input.dispatchEvent(new Event("input"));
+      input.focus();
+    });
 
     // Search filter
     $("#search").addEventListener("input", (e) => {
       const q = e.target.value || "";
-      renderSkills(allSkills, q);
       filterProjects(q);
+      filterStack(q);
     });
 
     $("#contact-copy").addEventListener("click", async () => {
@@ -1016,9 +1047,9 @@
     window.addEventListener("keydown", (e) => {
       const map = {
         "1": "about",
-        "2": "stack",
+        "2": "projects",
         "3": "experience",
-        "4": "projects",
+        "4": "stack",
         "5": "education",
         "6": "contact",
         "7": "instagram",
@@ -1090,9 +1121,7 @@
 
       if (data.publicProfileUrl) LINKS.linkedin = data.publicProfileUrl;
 
-      allSkills = (data.skills || []).map((s) => ({ name: s.name || "" })).filter((s) => s.name);
 
-      renderSkills(allSkills);
 
       // Social UI
       $("#ig-link-text").textContent = LINKS.instagram;

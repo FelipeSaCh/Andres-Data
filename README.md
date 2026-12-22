@@ -20,7 +20,6 @@ js/background.py      prototipo de Pygame, no forma parte de la web
 scripts/              script de Python que descarga los datos (CI)
 linkedin-data.json    datos del perfil; los regenera el workflow
 .github/workflows/    update-data.yml
-CNAME, ads.txt        dominio y ads
 ```
 
 ## Ver el sitio en local

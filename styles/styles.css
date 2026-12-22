@@ -1392,3 +1392,29 @@
       width: 100%;
       height: auto;
     }
+
+    /* Stack por áreas */
+    .stack-groups {
+      display: grid;
+      gap: 20px;
+    }
+
+    .stack-group__title {
+      margin: 0 0 10px;
+      font-size: 1rem;
+      color: var(--colors-primary--200);
+    }
+
+    .link-btn {
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--accent);
+      font: inherit;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    [hidden] {
+      display: none;
+    }

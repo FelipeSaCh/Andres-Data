@@ -1,6 +1,6 @@
 # CLAUDE.md — Portafolio dinámico (Andres-Data)
 
-Portafolio personal en HTML/CSS/JS plano, publicado en GitHub Pages (dominio en `CNAME`).
+Portafolio personal en HTML/CSS/JS plano, publicado en GitHub Pages (`felipesach.github.io/Andres-Data`, sin dominio propio por ahora).
 Los datos de LinkedIn se generan con Python y se leen en el navegador desde `linkedin-data.json`.
 Idioma de la interfaz y del contenido: **español**. Código y nombres de clases: inglés/BEM como ya existe.
 
@@ -93,7 +93,7 @@ Estética de **consola de datos / HUD retro** sobre fondo oscuro: ya está en la
 - `<title>` y `description` únicos con el nombre definitivo; añadir Open Graph (`og:title`, `og:description`, `og:image`) y `canonical` con el dominio del `CNAME`.
 - Un solo `preconnect` por origen; `font-display: swap`; cargar solo los pesos usados.
 - Peso objetivo de la primera carga < 300 KB sin contar embeds.
-- `ads.txt` permanece en la raíz; no tocar sin motivo.
+- No hay publicidad en el sitio: `ads.txt` se eliminó porque su publisher venía del repo de origen.
 
 ## 7. Flujo de trabajo
 - Antes de cambiar la UI, abrir `index.html` en el navegador y comprobar las 9 secciones, los 3 popovers y el modo móvil. Si no puedes verlo renderizado, dilo en vez de afirmar que funciona.
