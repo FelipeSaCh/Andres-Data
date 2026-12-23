@@ -24,7 +24,7 @@ Idioma de la interfaz y del contenido: **español**. Código y nombres de clases
 4. ~~Tokens sin definir~~ Resuelto: están en `:root`.
 5. ~~Estilos inline~~ Resuelto: no queda ningún `style="…"`. No volver a añadirlos.
 6. ~~`background.py`~~ Resuelto: vive en `prototipos/`.
-7. **Pendiente:** valores `rgba(...)` y `px` sueltos en `styles/styles.css`, y títulos `h4` bajo `h2` (salto de nivel). Se corrigen cuando se toque cada componente.
+7. **Pendiente:** `px` sueltos y unos pocos `rgba(0,0,0,…)`/`rgba(255,255,255,…)` de sombra y scanlines en `styles/styles.css` (los de color ya usan `--rgb-*`), y títulos `h4` bajo `h2` (salto de nivel). Se corrigen cuando se toque cada componente.
 
 ## 2. Estructura objetivo
 
@@ -64,17 +64,17 @@ Sin bundler ni framework: ES modules nativos (`<script type="module">`). Una dep
 ## 5. Reglas de UI
 
 ### Dirección visual
-Estética de **consola de datos / HUD retro** sobre fondo oscuro: ya está en la base (Rajdhani técnica, VT323 de terminal, acentos cian tipo `rgba(43,228,234,…)`). Es la identidad; se refina, no se reemplaza por «portafolio genérico».
+Estética de **consola de datos / HUD retro** sobre fondo oscuro: ya está en la base (Rajdhani técnica, VT323 de terminal, paleta morada con acento orquídea `--colors-secondary--500` / `--rgb-accent`). Es la identidad; se refina, no se reemplaza por «portafolio genérico».
 
 - **Un solo elemento memorable por vista.** En `about` es el nombre en grande con tratamiento tipográfico propio. El resto es sobrio y disciplinado.
-- **Paleta cerrada (definir como tokens):** fondo oscuro, superficie elevada, texto principal, texto atenuado, **un** acento primario (cian actual), **un** acento secundario para estados (éxito/aviso/error). Nada más. Prohibido añadir gradientes decorativos y el azul `#2563eb` del bloque claro.
+- **Paleta cerrada (definir como tokens):** fondo oscuro, superficie elevada, texto principal, texto atenuado, **un** acento primario (orquídea `#e07ddd`), **un** resaltado para estado activo (`#ffe7ff`). Nada más. Las transparencias usan los canales `--rgb-*` de `:root` (`rgb(var(--rgb-accent) / 0.35)`), nunca un `rgba(...)` suelto. No volver al cian ni al coral anteriores. Prohibido añadir gradientes decorativos y el azul `#2563eb` del bloque claro.
 - **Contraste:** texto normal ≥ 4.5:1, texto grande y bordes de controles ≥ 3:1. El atenuado nunca por debajo de eso.
 - **Tipografía:** Rajdhani para UI y títulos, VT323 solo para datos cortos (atajos, fechas, métricas), nunca párrafos. Escala fija: 12 / 14 / 16 / 20 / 28 / 44 px (rem). Cuerpo ≥ 16 px, interlineado 1.5, líneas ≤ 70 caracteres.
 - **Sin recursos de plantilla:** nada de etiquetas en mayúsculas sobre cada título, numeración 01/02/03 donde no hay secuencia (solo la línea de tiempo de experiencia/educación lo es), ni un énfasis de una sola palabra en cada título.
 - **Estructura con significado:** bordes y divisores marcan jerarquía real (agrupan, separan estado activo); no se ponen por decorar. Un radio de borde por nivel (controles, tarjetas, modales), no uno para todo.
 - **Layout:** rejilla de 8 px. Rail fijo de ancho constante a la izquierda, contenido con `max-width` ~ 960 px alineado a la izquierda. Texto alineado a la izquierda siempre; centrado solo en el hero si aporta.
 - **Chips y listas** (`chip-list`): deduplicar, ordenar por relevancia y limitar a ~12 visibles con «Ver más».
-- **Íconos/emoji:** el emoji del hero (💼 📍 ⚡) se sustituye por SVG inline coherentes o se elimina; no mezclar estilos.
+- **Íconos:** SVG inline de trazo (clase `hero-meta__icon`: 2 px, extremos redondeados, color `--accent`). Nada de emoji; no mezclar estilos.
 
 ### Movimiento
 - Un único momento orquestado: la entrada del hero al cargar. Nada de fade-in en cada sección ni hover en cada tarjeta.

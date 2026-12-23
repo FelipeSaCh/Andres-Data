@@ -752,6 +752,17 @@
       overflow-wrap: anywhere;
     }
 
+    .hero-meta__icon {
+      flex: none;
+      width: 1rem;
+      height: 1rem;
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
     /* ========== Cyber button + Popover ========== */
     .cyber-btn {
       --corner: 12px;
