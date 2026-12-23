@@ -64,6 +64,7 @@
 
       --accent: var(--colors-secondary--500);
       --shadow: var(--colors-primary--500);
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     html,
@@ -448,6 +449,33 @@
       flex: 0 0 auto;
     }
 
+    /* Estado vigente: punto con pulso breve (señal de «en curso», no decoración) */
+    .badge--live {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge--live::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+      animation: live-ping 2s var(--ease-out-expo) 3;
+    }
+
+    @keyframes live-ping {
+      0% {
+        box-shadow: 0 0 0 0 rgb(var(--rgb-highlight) / 0.7);
+      }
+
+      75%,
+      100% {
+        box-shadow: 0 0 0 6px rgb(var(--rgb-highlight) / 0);
+      }
+    }
+
     .form-control {
       background: rgb(var(--rgb-bg) / 0.55);
       border: 1px solid var(--colors-primary--600);
@@ -731,6 +759,24 @@
       overflow-wrap: anywhere;
     }
 
+    /* Cursor de terminal tras el nombre: parpadea unas veces al entrar y queda fijo */
+    .hero-title::after {
+      content: "";
+      display: inline-block;
+      width: 0.08em;
+      height: 0.9em;
+      margin-left: 0.12em;
+      vertical-align: -0.08em;
+      background: currentColor;
+      animation: caret-blink 1s step-end 4;
+    }
+
+    @keyframes caret-blink {
+      50% {
+        opacity: 0;
+      }
+    }
+
     .hero-meta {
       display: flex;
       flex-wrap: wrap;
@@ -761,6 +807,27 @@
       stroke-width: 2;
       stroke-linecap: round;
       stroke-linejoin: round;
+    }
+
+    /* Los íconos del hero se trazan al entrar, uno tras otro */
+    .hero-meta__icon > * {
+      stroke-dasharray: 80;
+      stroke-dashoffset: 80;
+      animation: icon-draw 900ms var(--ease-out-expo) 200ms forwards;
+    }
+
+    .hero-meta > span:nth-child(2) .hero-meta__icon > * {
+      animation-delay: 350ms;
+    }
+
+    .hero-meta > span:nth-child(3) .hero-meta__icon > * {
+      animation-delay: 500ms;
+    }
+
+    @keyframes icon-draw {
+      to {
+        stroke-dashoffset: 0;
+      }
     }
 
     /* ========== Cyber button + Popover ========== */
